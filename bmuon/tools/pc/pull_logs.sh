@@ -8,6 +8,7 @@ T=$(mktemp -d); cd ~/nequix/bmuon/runs
 for r in "$@"; do
   mkdir -p $T/$r; cp $r/config.yml $T/$r/
   grep -E 'val/force_mae|prune/level' $r/log.jsonl > $T/$r/log.jsonl
+  [ -f $r/dynamic.json ] && cp $r/dynamic.json $T/$r/   # cut history of dynamic-pruning runs
   [ -f $r/DONE ] && touch $T/$r/DONE
 done
 tar -C $T -cf - . ; rm -rf $T

@@ -59,7 +59,7 @@ free)
         u=${q%%,*}; m=${q##*,}; c=$(nproc); l=$(cut -d" " -f1 /proc/loadavg)
         ours=$(pgrep -u $USER -fc "python -m [b]muon[.]train"); env=$([ -f /tmp/$USER/nequix-venv/.bmuon_ready ] && [ -f /tmp/$USER/bmuon-data/mptrj-aselmdb/.complete ] && echo ready || echo -)
         cpu=$(awk -v l=$l -v c=$c "BEGIN{print (l < 0.5*c) ? \"cpu-ok\" : \"cpu-busy\"}")
-        gpu=$([ -n "$u" ] && [ "$m" -lt 3000 ] && echo gpu-free || echo gpu-busy)
+        gpu=$([ -n "$u" ] && [ "$m" -lt 600 ] && [ "$u" -le 5 ] && echo gpu-free || echo gpu-busy)  # nobody else on it
         echo "$gpu $cpu load=$l/$c gpu=${u}%,${m}MiB env=$env ours=$ours"' 2>/dev/null | grep -v -i quantum) || r="unreachable"
       echo "$g $h ${r:-unreachable}" > "$tmp/$h" ) &
     sleep 0.05
@@ -137,7 +137,8 @@ print(*[k for k in (\"save_every_steps\", \"snapshot_every_epochs\") if c.get(k)
   for h in "${hosts[@]}"; do
     r=$(rsh "$h" 'R=/tmp/$USER; [ -f $R/nequix-venv/.bmuon_ready ] && [ -f $R/bmuon-data/mptrj-aselmdb/.complete ] || { echo NOT-PROVISIONED; exit; }
         [ "$(pgrep -u $USER -fc "python -m [b]muon[.]train")" = 0 ] || { echo OURS-RUNNING; exit; }
-        m=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1); [ "$m" -lt 3000 ] || { echo "GPU-BUSY(${m}MiB)"; exit; }; echo ok') || r="unreachable"
+        q=$(nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits | head -1 | tr -d " "); u=${q%%,*}; m=${q##*,}
+        [ "$m" -lt 600 ] && [ "$u" -le 5 ] || { echo "GPU-BUSY(${m}MiB,${u}%)"; exit; }; echo ok') || r="unreachable"
     [ "$r" = ok ] || { echo "  $h: $r"; bad=1; }
   done
   [ $bad = 1 ] && { echo "REFUSED: fix or replace the hosts above"; exit 1; }

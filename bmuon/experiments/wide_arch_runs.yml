@@ -30,9 +30,58 @@ runs:
      config: bmuon/configs/2026-11-10_full-mptrj_wide-models-pruned-to-nequix-size/x1.5-bmuon-mu.yml}
   # 2026-11-22: architecture kept by the x1.5 run (final), retrained from scratch with the recipe
   # of the dense Nequix-MP-1 (mp1-bmuon-selwd): learned vs uniform architecture at the same cost.
-  - {name: mp1-arch-x1.5-pruned-scratch, label: "x1.5-pruned architecture, from scratch (Nequix size)", ref: mp1-bmuon-selwd,
-     hosts: 8, gpus: [4000ada],
-     config: bmuon/configs/2026-11-22_full-mptrj_x1.5-pruned-architecture-from-scratch/x1.5-pruned-arch-scratch.yml}
+  # 2026-11-27: stopped at epoch 93 (no longer needed), run dir kept.
+  # - {name: mp1-arch-x1.5-pruned-scratch, label: "x1.5-pruned architecture, from scratch (Nequix size)", ref: mp1-bmuon-selwd,
+  #    hosts: 8, gpus: [4000ada],
+  #    config: bmuon/configs/2026-11-22_full-mptrj_x1.5-pruned-architecture-from-scratch/x1.5-pruned-arch-scratch.yml}
   - {name: mp1-wide-x1.25-gradual-bmuon-mu, label: "1.25x wide, BM-mu pruned to 20 % (Nequix size)", ref: mp1-gradual-bmuon-mu-wd1e3,
      hosts: 8, gpus: [a5000, 3090, 4000ada],
      config: bmuon/configs/2026-11-10_full-mptrj_wide-models-pruned-to-nequix-size/x1.25-bmuon-mu.yml}
+  # 2026-11-27: the v1/v2 dynamic runs below were stopped and archived as -v1/-v2 (rule replaced).
+  # 2026-11-25: dynamic gradual pruning (configs/2026-11-25_full-mptrj_dynamic-gradual-pruning):
+  # same models and levels as above, started from their epoch-25 snapshots, pruning events decided
+  # from the validation error (rules T/P/M, bmuon/train.py), constant lr then cosine after the last.
+  # - {name: mp1-wide-x3-dyn-bmuon-mu, label: "3x wide, dynamic pruning to Nequix size", ref: mp1-wide-x3-gradual-bmuon-mu,
+  #    hosts: 16, gpus: [4000ada],
+  #    config: bmuon/configs/2026-11-25_full-mptrj_dynamic-gradual-pruning/x3-dyn-bmuon-mu.yml}
+  # - {name: mp1-wide-x2.5-dyn-bmuon-mu, label: "2.5x wide, dynamic pruning to Nequix size", ref: mp1-wide-x2.5-gradual-bmuon-mu,
+  #    hosts: 8, gpus: [4000ada],
+  #    config: bmuon/configs/2026-11-25_full-mptrj_dynamic-gradual-pruning/x2.5-dyn-bmuon-mu.yml}
+  # - {name: mp1-wide-x2-dyn-bmuon-mu, label: "2x wide, dynamic pruning to Nequix size", ref: mp1-wide-x2-gradual-bmuon-mu,
+  #    hosts: 8, gpus: [4000ada],
+  #    config: bmuon/configs/2026-11-25_full-mptrj_dynamic-gradual-pruning/x2-dyn-bmuon-mu.yml}
+  # - {name: mp1-wide-x1.5-dyn-bmuon-mu, label: "1.5x wide, dynamic pruning to Nequix size (control)", ref: mp1-wide-x1.5-gradual-bmuon-mu,
+  #    hosts: 8, gpus: [a5000],
+  #    config: bmuon/configs/2026-11-25_full-mptrj_dynamic-gradual-pruning/x1.5-dyn-bmuon-mu.yml}
+  # 2026-11-27: dynamic pruning, third version (configs/2026-11-27_full-mptrj_dynamic-pruning-A-B):
+  # same learning rate (fixed run's cosine, paused while waiting) and budget as the fixed runs,
+  # started from their epoch-35 snapshot; events when the error stops decreasing (B) or stops
+  # gaining on the dense run (A), 9 to 25 epochs apart.
+  - {name: mp1-wide-x2.5-dynA-bmuon-mu, label: "2.5x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x2.5-gradual-bmuon-mu,
+     hosts: 8, gpus: [4000ada],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2.5-dynA-bmuon-mu.yml}
+  - {name: mp1-wide-x2.5-dynB-bmuon-mu, label: "2.5x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x2.5-gradual-bmuon-mu,
+     hosts: 8, gpus: [4000ada],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2.5-dynB-bmuon-mu.yml}
+#PAUSED 2026-11-28 (GPUs given to x2.5-dynA/x2-dynC)   - {name: mp1-wide-x3-dynA-bmuon-mu, label: "3x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x3-gradual-bmuon-mu,
+#PAUSED 2026-11-28 (GPUs given to x2.5-dynA/x2-dynC)      hosts: 16, gpus: [4000ada],
+#PAUSED 2026-11-28 (GPUs given to x2.5-dynA/x2-dynC)      config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x3-dynA-bmuon-mu.yml}
+  - {name: mp1-wide-x3-dynB-bmuon-mu, label: "3x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x3-gradual-bmuon-mu,
+     hosts: 16, gpus: [4000ada],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x3-dynB-bmuon-mu.yml}
+  - {name: mp1-wide-x1.5-dynA-bmuon-mu, label: "1.5x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x1.5-gradual-bmuon-mu,
+     hosts: 8, gpus: [3090],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x1.5-dynA-bmuon-mu.yml}
+  - {name: mp1-wide-x1.5-dynB-bmuon-mu, label: "1.5x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x1.5-gradual-bmuon-mu,
+     hosts: 8, gpus: [3090],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x1.5-dynB-bmuon-mu.yml}
+  - {name: mp1-wide-x2-dynA-bmuon-mu, label: "2x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x2-gradual-bmuon-mu,
+     hosts: 8, gpus: [a5000],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2-dynA-bmuon-mu.yml}
+  - {name: mp1-wide-x2-dynB-bmuon-mu, label: "2x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x2-gradual-bmuon-mu,
+     hosts: 8, gpus: [a5000],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2-dynB-bmuon-mu.yml}
+  # 2026-11-27: test run, rule C (selective weight decay, event once the channels to remove are off).
+  - {name: mp1-wide-x2-dynC-bmuon-mu, label: "2x wide, dynamic pruning, rule C (channels off, selective weight decay)", ref: mp1-wide-x2-gradual-bmuon-mu,
+     hosts: 8, gpus: [4000ada],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2-dynC-bmuon-mu.yml}

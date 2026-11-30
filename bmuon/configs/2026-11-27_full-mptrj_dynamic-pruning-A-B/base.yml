@@ -1,0 +1,29 @@
+# Dynamic gradual pruning, third version: two rules (A and B) run side by side. Same models,
+# recipe, pruning levels, channel scores, learning rate and BMuon budget as the fixed-schedule
+# runs of 2026-11-10_full-mptrj_wide-models-pruned-to-nequix-size (events every 9 epochs, at
+# 30, 39, ..., 75; cosine over 100 epochs). The only difference is the epoch of events 2-6:
+#  * start from the fixed run at the end of epoch 35 (snapshot, allocation and mask of
+#    alloc_epoch035.npz): its first event (epoch 30) is already made, epochs 0-35 are shared;
+#  * learning rate: the fixed run's, on a clock that follows it for the 9 epochs after each
+#    event and stops at the fixed run's value for the next event while the run waits longer;
+#    after the last event, the fixed run's last 25 epochs (bmuon/train.py, virtual_epoch). If
+#    every event comes after 9 epochs, the learning rate is exactly the fixed one;
+#  * budget: to the next level over the first 4.5 epochs after each event, then constant (the
+#    fixed schedule's rule);
+#  * next event at the end of an epoch when, for 2 epochs in a row, the decrease of
+#    log(force MAE on validation half A) per epoch, least-squares over the last 6 epochs, is
+#    below 0.1 %/epoch:
+#      rule B (plateau): the error no longer decreases, the run has learned what it can at
+#        this learning rate (iterative pruning with retraining to convergence);
+#      rule A (gap to the dense run): the same after removing the trend of the dense
+#        Nequix-MP-1 run (mp1-bmuon-selwd) at the same point of the learning-rate schedule:
+#        the run no longer gains on the dense model, the event is absorbed;
+#    at least 9 epochs after the previous event (never faster than the fixed schedule), at
+#    most 25 (rule M).
+# The earlier versions (T/P rules, constant learning rate) are the runs -v1 and -v2 of
+# 2026-11-25_full-mptrj_dynamic-gradual-pruning.
+base_config: ../2026-11-10_full-mptrj_wide-models-pruned-to-nequix-size/base.yml
+n_epochs: 200            # upper bound only: the run ends 25 epochs after its last event
+snapshot_every_epochs: 5
+# the rule and its parameters: base-A.yml / base-B.yml (config merging is one level deep, so the
+# whole gradual.dynamic block is in each of them)

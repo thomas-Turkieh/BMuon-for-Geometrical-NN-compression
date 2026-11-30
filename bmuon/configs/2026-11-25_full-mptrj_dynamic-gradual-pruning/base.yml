@@ -1,0 +1,38 @@
+# Dynamic gradual pruning of wider models (full MPtrj). Same models, recipe and pruning levels as
+# 2026-11-10_full-mptrj_wide-models-pruned-to-nequix-size (BM-mu, 6 events, the same fraction of
+# the remaining cost removed at each), but the pruning events are decided from the validation
+# error instead of being every 9 epochs (bmuon/train.py, gradual.dynamic):
+#  * start from the snapshot of the fixed-schedule run at the end of epoch 25 (epochs 0-25 are
+#    identical), train unpruned for epochs 26-29, then the first event before epoch 30 with the
+#    channels that run kept at its own first event (prune_epoch030.npz): same first cut;
+#  * next event at the end of an epoch when T (the error of validation half A has caught up half
+#    of the progress its pre-event trend predicts, E_t <= E_pre (1 - 0.5 slope_pre n), and
+#    decreases no faster than before the event), or P (|decrease| < 0.15 %/epoch), or M
+#    (16 epochs), and at least 9 epochs after the previous event (the fixed-schedule spacing:
+#    the dynamic schedule can only wait longer than the fixed one); error and slope from a
+#    least-squares line over the last 4 epochs.
+#    Changed on 2026-11-26: the first version (until then) compared E_t with E_pre itself, used
+#    2-epoch slopes and a 4-epoch minimum, and made its first event at once (epoch 26) with the
+#    allocation at epoch 25; it cut 4-5 epochs after each event, before recovery. Those runs
+#    are kept as mp1-wide-xK-dyn-bmuon-mu-v1;
+#  * learning rate constant during pruning at the value the cosine schedule had at epoch 26
+#    (0.00843, re-warmup 0.2 epoch), cosine to ~0 over the 25 epochs after the last event;
+#  * BMuon budget annealed to the next level over the 2 epochs after each event;
+#  * full training state kept before each event (precut_epochNNN_*), snapshots every 5 epochs.
+base_config: ../2026-11-10_full-mptrj_wide-models-pruned-to-nequix-size/base.yml
+n_epochs: 200            # upper bound only: the run ends 25 epochs after its last event
+snapshot_every_epochs: 5
+gradual:
+  dynamic:
+    metric: force_mae    # validation half A, EMA model
+    first_event: 30      # as the fixed schedule (26 = at once, first version)
+    lr: 0.00843
+    rewarm_epochs: 0.2
+    decay_epochs: 25
+    anneal_epochs: 2
+    min_gap: 9           # 4 in the first version
+    max_gap: 16
+    plateau: 0.0015
+    catchup: 0.5         # T: share of the pre-event trend to catch up (0 = first version)
+    slope_window: 4      # epochs of the least-squares line (2 = first version)
+    split_seed: 0

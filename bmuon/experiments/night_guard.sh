@@ -5,7 +5,7 @@
 # night.sh, so it resumes from its last state.pkl. A run whose ranks are all up but whose
 # log.jsonl has not moved for STALE_MIN (40) min is stuck and restarted the same way; a start
 # refused because a GPU is busy swaps that host. A host unreachable for 15 min is replaced by an
-# idle host of the same GPU type. Pauses at the end of a window, resumes when the next one opens,
+# idle host of the same GPU type, or failing that of another 20-24 GB type (FALLBACK_GPUS). Pauses at the end of a window, resumes when the next one opens,
 # exits when every run is DONE. WINDOW=1 uses the DSI window of window.sh.
 #
 #   bash bmuon/experiments/night_guard.sh [PLAN]        (log: bmuon/results/night_guard.log)
@@ -21,6 +21,9 @@ SSHO=(-n -o BatchMode=yes -o ConnectTimeout=10 -o LogLevel=ERROR)
 r() { local h="$1"; shift; timeout 40 ssh "${SSHO[@]}" -l "$CU" "$h.polytechnique.fr" "$@" 2>/dev/null; }
 log() { echo "[$(date '+%a %H:%M:%S')] $*" | tee -a "$LOG"; }
 declare -A down   # host -> consecutive checks unreachable
+# hosts never used as replacements: reserved by others, given back on request (tarse..metacarpe),
+# or suspected of corrupting training (anguille..loriol: the two drifting x1.5-dynB attempts)
+AVOID="${AVOID:-mayenne ardennes indre manche baudroie morbihan atlas nissan saone aerides raie tarse frontal temporal cuboide metacarpe anguille barbue lieu lotte requin silure loriol}"
 
 # deadline of the current DSI window (cluster clock); empty outside the window
 get_deadline() {
@@ -43,12 +46,15 @@ runs() { python -c "import yaml
 for r in yaml.safe_load(open('$PLAN', encoding='utf-8'))['runs']:
     if r.get('kind') != 'reference': print(r['name'], r['config'], r.get('set', ''))" | tr -d '\r'; }   # set: extra k=v for night.sh start
 
-replace_host() {   # replace_host NAME OLD -> prints the new host (same GPU type, idle, provisioned)
+replace_host() {   # replace_host NAME OLD -> prints the new host (idle, provisioned; same GPU type preferred)
   local name="$1" old="$2" type used new
   type=$(awk -v h="$old" '$1 == h {print $2}' bmuon/experiments/machines.txt)
   used=$(r "${GATEWAY:-aerides}" "cd ~/nequix/bmuon/runs && cat $(runs | awk '{printf "%s/hosts.txt ", $1}') 2>/dev/null" | tr '\n' ' ')
-  new=$($NIGHT free "$type" | awk '$3 == "gpu-free" && $4 == "cpu-ok" && /ours=0/ {print $2}' \
-        | while read -r h; do [[ " $used mayenne ardennes indre manche baudroie morbihan atlas nissan saone aerides raie " == *" $h "* ]] || echo "$h"; done | head -1)
+  # same GPU type first, else any idle GPU of 20-24 GB (FALLBACK_GPUS; FALLBACK_GPUS= disables it)
+  new=$($NIGHT free $type ${FALLBACK_GPUS-4000ada a5000 3090} \
+        | awk -v t="$type" '$3 == "gpu-free" && $4 == "cpu-ok" && /ours=0/ {print ($1 == t ? 0 : 1), $2}' \
+        | sort -s -k1,1n | awk '{print $2}' \
+        | while read -r h; do [[ " $used $AVOID " == *" $h "* ]] || echo "$h"; done | head -1)
   [ -n "$new" ] || return 1
   $NIGHT provision "$new" >> "$LOG" 2>&1
   echo "$new"
@@ -99,8 +105,9 @@ check_once() {
     if ! $NIGHT start "$name" "$config" "${hosts[*]}" ${sets:+--set $sets} >> "$LOG" 2>&1; then
       # a host may have been taken by someone else: swap the busy ones and retry next check
       for h in "${hosts[@]}"; do
-        m=$(r "$h" "nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1")
-        if [ -n "$m" ] && [ "$m" -ge 3000 ]; then
+        q=$(r "$h" "nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits | head -1" | tr -d " ")
+        u=${q%%,*}; m=${q##*,}
+        if [ -n "$q" ] && { [ "$m" -ge 600 ] || [ "$u" -gt 5 ]; }; then  # someone else is on it (same rule as night.sh)
           new=$(replace_host "$name" "$h") && { log "$name: $h busy (${m} MiB), replaced by $new";
             r "${GATEWAY:-aerides}" "sed -i 's/\\b$h\\b/$new/' ~/nequix/bmuon/runs/$name/hosts.txt"; }
         fi

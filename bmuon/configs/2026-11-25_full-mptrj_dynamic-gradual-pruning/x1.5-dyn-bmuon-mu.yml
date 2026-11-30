@@ -1,0 +1,12 @@
+# Tensor products 1.5x wider than Nequix-MP-1, pruned dynamically to the size of Nequix-MP-1.
+base_config: base.yml
+out_dir: "bmuon/runs/mp1-wide-x1.5-dyn-bmuon-mu"
+tp_expand: 1.5
+gradual:
+  levels: [0.0653, 0.1264, 0.1835, 0.2369, 0.2867, 0.333333]
+init_from:
+  epoch: 25
+  snapshot: "bmuon/runs/mp1-wide-x1.5-gradual-bmuon-mu/snap_epoch025.nqx"
+  alloc: "bmuon/runs/mp1-wide-x1.5-gradual-bmuon-mu/alloc_epoch025.npz"
+  keep: "bmuon/runs/mp1-wide-x1.5-gradual-bmuon-mu/prune_epoch030.npz"   # first event = that run's event at epoch 30
+  ref_log: "bmuon/runs/mp1-wide-x1.5-gradual-bmuon-mu/log.jsonl"

@@ -1,0 +1,12 @@
+# Tensor products 3x wider than Nequix-MP-1, pruned dynamically to the size of Nequix-MP-1, rule B (plateau).
+base_config: base-B.yml
+out_dir: "bmuon/runs/mp1-wide-x3-dynB-bmuon-mu"
+tp_expand: 3
+gradual:
+  levels: [0.1673, 0.3066, 0.4226, 0.5193, 0.5997, 0.666667]
+init_from:
+  epoch: 35
+  events_done: 1
+  snapshot: "bmuon/runs/mp1-wide-x3-gradual-bmuon-mu/snap_epoch035.nqx"
+  alloc: "bmuon/runs/mp1-wide-x3-gradual-bmuon-mu/alloc_epoch035.npz"
+  ref_log: "bmuon/runs/mp1-wide-x3-gradual-bmuon-mu/log.jsonl"

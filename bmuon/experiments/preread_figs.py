@@ -119,7 +119,7 @@ def add_caption(fig, label, text, y=0.012, width=125):
 
 
 # --------------------------------------------------------------------------- fig 1
-def fig_curves(dense, wide, cfgs):
+def fig_curves(dense, wide, cfgs, label="gradual pruning"):
     events = [e + 1 for e in cfgs[1.5]["gradual"]["prune_after_epochs"]]
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH_IN, 5.0), sharex=True,
                              gridspec_kw={"height_ratios": [2.4, 1], "hspace": 0.08, "wspace": 0.28})
@@ -158,7 +158,7 @@ def fig_curves(dense, wide, cfgs):
         axc.set_xlabel("Epoch")
     handles = [Line2D([], [], color=C_DENSE, ls="--", label="Nequix-MP-1 (dense)")]
     handles += [Line2D([], [], color=C_WIDE[k],
-                       label=f"{k:g}× wider, gradual pruning" + ("" if max(v) >= LAST else f" (ep. {max(v)})"))
+                       label=f"{k:g}× wider, {label}" + ("" if max(v) >= LAST else f" (ep. {max(v)})"))
                 for k, v in wide.items()]
     handles += [Line2D([], [], color="0.6", lw=0.6, ls=":", label="Pruning step")]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.535, 0.995), ncol=4)
@@ -322,8 +322,10 @@ def fig_scratch(dense, scratch):
         e = sorted(scratch)
         ax.plot(e, [scratch[i][q] for i in e], color=C_SCRATCH, zorder=4)
         ax.plot([last], [scratch[last][q]], "o", color=C_SCRATCH, ms=3.5, zorder=5)
-        ax.annotate(f"epoch {last}, {scratch[last][q]:.2f} vs {dense[last][q]:.2f}", (last, scratch[last][q]),
-                    xytext=(10, 12), textcoords="offset points", fontsize=7.5,
+        far = last > 0.8 * LAST  # near the right edge: label on the left of the point
+        ax.annotate(f"epoch {last}: {scratch[last][q]:.2f} vs {dense[last][q]:.2f} (dense)",
+                    (last, scratch[last][q]), xytext=(-12, 26) if far else (10, 12), textcoords="offset points",
+                    fontsize=7.5, ha="right" if far else "left",
                     arrowprops=dict(arrowstyle="-", color="0.3", lw=0.6))
         for a in (ax, axd):
             a.axvspan(last + 0.5, LAST, color="0.93", lw=0, zorder=0)
@@ -341,7 +343,7 @@ def fig_scratch(dense, scratch):
         axd.set_ylabel("Rel. diff. to\ndense (%)")
         axd.set_xlabel("Epoch")
         axd.set_xlim(0, LAST)
-    handles = [Line2D([], [], color=C_DENSE, ls="--", label="Nequix-MP-1 (dense, uniform channels)"),
+    handles = [Line2D([], [], color=C_DENSE, ls="--", label="Nequix-MP-1 (dense)"),
                Line2D([], [], color=C_SCRATCH, label="Pruned 1.5× architecture, trained from scratch")]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.535, 0.995), ncol=2)
     add_caption(fig, "Figure 4.",

@@ -1,0 +1,15 @@
+# Rule A (gap to the dense run), see base.yml.
+base_config: base.yml
+gradual:
+  dynamic:
+    rule: A
+    metric: force_mae    # validation half A, EMA model
+    ref_epochs: 100      # length of the fixed run's cosine schedule
+    min_gap: 9
+    max_gap: 25
+    slope_window: 6
+    consecutive: 2
+    threshold: 0.001     # 0.1 % per epoch
+    ref_dense_log: "bmuon/runs/mp1-bmuon-selwd/log.jsonl"   # rule A only
+    ref_window: 6
+    split_seed: 0

@@ -1,0 +1,29 @@
+# Rule C (channels already off before the cut), test run, see base.yml. Added on 2026-11-27 after
+# the allocation files of the fixed runs showed that only the first event removes channels the
+# budget has already switched off (86-98 % of its cost with allocation < 0.05; 0-53 % for the
+# next ones, and waiting longer does not raise it): events 2-6 remove channels still in use.
+#  * mechanism: BMuon's selective weight decay (bmuon.selective_weight_decay_prune, never active
+#    in the earlier runs) on top of the base weight decay, decay 0.001 + 0.049 (1 - a/a_mean)^2
+#    for a channel of allocation a below the mean, so the channels the budget leaves aside fade;
+#  * event when, for 2 epochs in a row, the channels the next event would remove carry at least
+#    90 % of its cost with weights already off (coupled norm < 10 % of the median of the
+#    surviving channels of their block and irrep), or the mean norm of those channels has
+#    stopped decreasing (less than 5 % lower than 3 epochs before: waiting no longer switches
+#    them off); 9 to 25 epochs after the previous event (rule M).
+# Learning rate, budget and start as rules A and B.
+base_config: base.yml
+bmuon:
+  selective_weight_decay_prune: 0.049
+gradual:
+  dynamic:
+    rule: C
+    metric: force_mae    # validation half A, EMA model (logged; not used by the rule)
+    ref_epochs: 100      # length of the fixed run's cosine schedule
+    min_gap: 9
+    max_gap: 25
+    consecutive: 2
+    mag_threshold: 0.1   # off = norm below 10 % of the group median
+    ready_share: 0.9
+    ready_plateau: 0.05   # relative decrease of the mean norm over ready_lag epochs
+    ready_lag: 3
+    split_seed: 0
