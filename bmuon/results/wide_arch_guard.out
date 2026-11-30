@@ -938,3 +938,566 @@ bmuon/experiments/night_guard.sh: command substitution: line 45: `$NIGHT free "$
 [Tue 12:24:15] mp1-arch-x1.5-pruned-scratch: ranks missing on allier astragale lada malleole mazda parietal phalange porsche : restart on allier astragale lada malleole mazda parietal phalange porsche (resume from state.pkl)
 [Tue 12:25:34] mp1-arch-x1.5-pruned-scratch: start refused, will retry
 [Tue 12:35:38] less than 30 min before the end of the window: guard paused until the next window
+[Tue 15:14:57] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends <outside the window>
+[Tue 18:37:11] window open again, ends Wed 25 Nov 07:25:00: guard resumes
+[Tue 18:37:26] mp1-wide-x3-gradual-bmuon-mu: ranks missing on perone carmor pontiac cote radius landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti : restart on perone carmor pontiac cote radius landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti (resume from state.pkl)
+[Tue 18:39:42] mp1-wide-x3-gradual-bmuon-mu: radius busy (3047 MiB), replaced by axis
+[Tue 18:39:50] mp1-wide-x3-gradual-bmuon-mu: start refused, will retry
+[Tue 18:40:00] mp1-arch-x1.5-pruned-scratch: ranks missing on allier astragale lada malleole mazda parietal phalange porsche : restart on allier astragale lada malleole mazda parietal phalange porsche (resume from state.pkl)
+[Tue 18:50:55] mp1-wide-x3-gradual-bmuon-mu: ranks missing on perone carmor pontiac cote axis landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti : restart on perone carmor pontiac cote axis landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti (resume from state.pkl)
+[Tue 20:15:20] mp1-wide-x2-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:15:30] mp1-wide-x3-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:15:41] mp1-arch-learned-bmuon-mu-70pct-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:15:51] mp1-arch-uniform-70pct-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:16:01] mp1-wide-x2.5-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:16:11] mp1-wide-x1.5-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:16:21] mp1-arch-x1.5-pruned-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:16:31] mp1-wide-x1.25-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:26:52] mp1-wide-x2-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:27:02] mp1-wide-x3-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:27:12] mp1-arch-learned-bmuon-mu-70pct-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:27:22] mp1-arch-uniform-70pct-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:27:32] mp1-wide-x2.5-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:27:43] mp1-wide-x1.5-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:27:53] mp1-arch-x1.5-pruned-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:28:03] mp1-wide-x1.25-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:38:26] mp1-wide-x2-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:38:36] mp1-wide-x3-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:38:46] mp1-arch-learned-bmuon-mu-70pct-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:39:26] mp1-arch-uniform-70pct-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:39:36] mp1-wide-x2.5-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:39:46] mp1-wide-x1.5-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 20:39:57] mp1-arch-x1.5-pruned-scratch: gateway unreachable, cannot check (will retry)
+[Tue 20:40:07] mp1-wide-x1.25-gradual-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Tue 22:13:28] mp1-wide-x3-gradual-bmuon-mu: unreachable simca (rebooting?), waiting
+[Wed 00:39:07] mp1-wide-x3-gradual-bmuon-mu: ranks missing on perone carmor pontiac cote axis landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti : restart on perone carmor pontiac cote axis landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti (resume from state.pkl)
+[Wed 00:40:18] mp1-arch-x1.5-pruned-scratch: ranks missing on allier astragale lada malleole mazda parietal phalange porsche : restart on allier astragale lada malleole mazda parietal phalange porsche (resume from state.pkl)
+[Wed 09:53:22] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends <outside the window>
+[Wed 18:35:01] window open again, ends Thu 26 Nov 07:25:00: guard resumes
+[Wed 18:35:18] mp1-wide-x3-gradual-bmuon-mu: ranks missing on perone carmor pontiac cote axis landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti : restart on perone carmor pontiac cote axis landes cubitus ain simca skoda charente acromion finistere apophyse humerus bugatti (resume from state.pkl)
+[Wed 18:38:20] mp1-wide-x3-gradual-bmuon-mu: charente busy (3764 MiB), replaced by cuboide
+[Wed 18:39:17] mp1-wide-x3-gradual-bmuon-mu: apophyse busy (3768 MiB), replaced by frontal
+[Wed 18:39:20] mp1-wide-x3-gradual-bmuon-mu: start refused, will retry
+[Wed 18:39:32] mp1-arch-x1.5-pruned-scratch: ranks missing on allier astragale lada malleole mazda parietal phalange porsche : restart on allier astragale lada malleole mazda parietal phalange porsche (resume from state.pkl)
+[Wed 18:41:02] mp1-arch-x1.5-pruned-scratch: allier busy (3766 MiB), replaced by niva
+[Wed 18:41:17] mp1-arch-x1.5-pruned-scratch: astragale busy (3766 MiB), replaced by radius
+[Wed 18:41:23] mp1-arch-x1.5-pruned-scratch: start refused, will retry
+[Wed 18:41:37] mp1-wide-x3-dyn-bmuon-mu: ranks missing on cher chrysler coccyx fiat ford bentley cadillac creuse dordogne doubs essonne gironde jaguar jura loire marne : restart on cher chrysler coccyx fiat ford bentley cadillac creuse dordogne doubs essonne gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 18:43:52] mp1-wide-x3-dyn-bmuon-mu: cher busy (16826 MiB), replaced by volvo
+[Wed 18:44:06] mp1-wide-x3-dyn-bmuon-mu: chrysler busy (11122 MiB), replaced by vosges
+[Wed 18:44:50] mp1-wide-x3-dyn-bmuon-mu: creuse busy (16866 MiB), replaced by apophyse
+[Wed 18:45:56] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Wed 18:46:02] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault rolls rotule rover royce : restart on maserati moselle peugeot renault rolls rotule rover royce (resume from state.pkl)
+[Wed 18:46:46] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi saumon xiphoide : restart on sacrum somme sternum temporal tibia venturi saumon xiphoide (resume from state.pkl)
+[Wed 18:48:24] mp1-wide-x2-dyn-bmuon-mu: saumon busy (12898 MiB), replaced by brochet
+[Wed 18:48:26] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 18:48:34] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali coucou epervier quetzal faisan hibou rouloul sitelle : restart on bengali coucou epervier quetzal faisan hibou rouloul sitelle (resume from state.pkl)
+[Wed 18:49:57] mp1-wide-x1.5-dyn-bmuon-mu: bengali busy (14689 MiB), replaced by albatros
+[Wed 18:50:48] mp1-wide-x1.5-dyn-bmuon-mu: coucou busy (12869 MiB), replaced by perdrix
+[Wed 18:51:38] mp1-wide-x1.5-dyn-bmuon-mu: epervier busy (12869 MiB), replaced by urabu
+[Wed 18:52:07] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 19:02:22] mp1-wide-x3-gradual-bmuon-mu: ranks missing on perone carmor pontiac cote axis landes cubitus ain simca skoda cuboide acromion finistere frontal humerus bugatti : restart on perone carmor pontiac cote axis landes cubitus ain simca skoda cuboide acromion finistere frontal humerus bugatti (resume from state.pkl)
+[Wed 19:03:36] mp1-wide-x3-gradual-bmuon-mu: bugatti busy (15212 MiB), replaced by allier
+[Wed 19:03:36] mp1-wide-x3-gradual-bmuon-mu: start refused, will retry
+[Wed 19:03:47] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius lada malleole mazda parietal phalange porsche : restart on niva radius lada malleole mazda parietal phalange porsche (resume from state.pkl)
+[Wed 19:04:34] mp1-arch-x1.5-pruned-scratch: lada busy (14030 MiB), replaced by astragale
+[Wed 19:04:39] mp1-arch-x1.5-pruned-scratch: start refused, will retry
+[Wed 19:04:52] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford bentley cadillac apophyse dordogne doubs essonne gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford bentley cadillac apophyse dordogne doubs essonne gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 19:05:59] mp1-wide-x3-dyn-bmuon-mu: bentley busy (15214 MiB), replaced by charente
+[Wed 19:06:57] mp1-wide-x3-dyn-bmuon-mu: cadillac busy (17930 MiB), replaced by vendee
+[Wed 19:08:07] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Wed 19:08:20] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 19:09:13] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 19:09:21] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on albatros perdrix urabu quetzal faisan hibou rouloul sitelle : restart on albatros perdrix urabu quetzal faisan hibou rouloul sitelle (resume from state.pkl)
+[Wed 19:10:22] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 19:20:39] mp1-wide-x3-gradual-bmuon-mu: ranks missing on perone carmor pontiac cote axis landes cubitus ain simca skoda cuboide acromion finistere frontal humerus allier : restart on perone carmor pontiac cote axis landes cubitus ain simca skoda cuboide acromion finistere frontal humerus allier (resume from state.pkl)
+[Wed 19:21:53] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Wed 19:22:43] mp1-arch-x1.5-pruned-scratch: start refused, will retry
+[Wed 19:22:59] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 19:25:27] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Wed 19:25:43] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 19:26:42] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 19:26:55] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on albatros perdrix urabu quetzal faisan hibou rouloul sitelle : restart on albatros perdrix urabu quetzal faisan hibou rouloul sitelle (resume from state.pkl)
+[Wed 19:27:40] mp1-wide-x1.5-dyn-bmuon-mu: faisan busy (21821 MiB), replaced by coucou
+[Wed 19:28:31] mp1-wide-x1.5-dyn-bmuon-mu: hibou busy (12869 MiB), replaced by quiscale
+[Wed 19:28:40] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 19:39:05] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Wed 19:40:03] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 19:42:28] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Wed 19:42:46] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 19:43:47] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 19:44:02] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on albatros perdrix urabu quetzal coucou quiscale rouloul sitelle : restart on albatros perdrix urabu quetzal coucou quiscale rouloul sitelle (resume from state.pkl)
+[Wed 19:44:40] mp1-wide-x1.5-dyn-bmuon-mu: albatros busy (8625 MiB), replaced by bengali
+[Wed 19:45:18] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 19:55:56] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 19:58:10] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Wed 19:58:23] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 19:59:21] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 19:59:28] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali perdrix urabu quetzal coucou quiscale rouloul sitelle : restart on bengali perdrix urabu quetzal coucou quiscale rouloul sitelle (resume from state.pkl)
+[Wed 20:00:37] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 20:11:19] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 20:13:21] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Wed 20:13:35] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 20:14:30] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 20:14:37] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali perdrix urabu quetzal coucou quiscale rouloul sitelle : restart on bengali perdrix urabu quetzal coucou quiscale rouloul sitelle (resume from state.pkl)
+[Wed 20:15:50] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 20:26:28] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse dordogne doubs essonne gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 20:27:36] mp1-wide-x3-dyn-bmuon-mu: dordogne busy (16826 MiB), replaced by cher
+[Wed 20:27:51] mp1-wide-x3-dyn-bmuon-mu: doubs busy (16866 MiB), replaced by creuse
+[Wed 20:28:07] mp1-wide-x3-dyn-bmuon-mu: essonne busy (16866 MiB), replaced by lada
+[Wed 20:28:36] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Wed 20:28:52] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 20:29:47] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 20:29:55] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali perdrix urabu quetzal coucou quiscale rouloul sitelle : restart on bengali perdrix urabu quetzal coucou quiscale rouloul sitelle (resume from state.pkl)
+[Wed 20:31:16] mp1-wide-x1.5-dyn-bmuon-mu: perdrix busy (8655 MiB), replaced by autruche
+[Wed 20:32:06] mp1-wide-x1.5-dyn-bmuon-mu: urabu busy (9361 MiB), replaced by kamiche
+[Wed 20:32:15] mp1-wide-x1.5-dyn-bmuon-mu: quetzal busy (9157 MiB), replaced by epervier
+[Wed 20:33:06] mp1-wide-x1.5-dyn-bmuon-mu: coucou busy (12869 MiB), replaced by linotte
+[Wed 20:33:14] mp1-wide-x1.5-dyn-bmuon-mu: quiscale busy (12869 MiB), replaced by perdrix
+[Wed 20:33:17] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 20:43:53] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 20:45:09] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 20:45:52] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 20:45:59] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali autruche kamiche epervier linotte perdrix rouloul sitelle : restart on bengali autruche kamiche epervier linotte perdrix rouloul sitelle (resume from state.pkl)
+[Wed 20:46:42] mp1-wide-x1.5-dyn-bmuon-mu: perdrix busy (13111 MiB), replaced by coucou
+[Wed 20:46:44] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 20:57:37] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi brochet xiphoide : restart on sacrum somme sternum temporal tibia venturi brochet xiphoide (resume from state.pkl)
+[Wed 20:59:02] mp1-wide-x2-dyn-bmuon-mu: brochet busy (13227 MiB), replaced by carrelet
+[Wed 20:59:03] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 20:59:10] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali autruche kamiche epervier linotte coucou rouloul sitelle : restart on bengali autruche kamiche epervier linotte coucou rouloul sitelle (resume from state.pkl)
+[Wed 21:10:48] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi carrelet xiphoide : restart on sacrum somme sternum temporal tibia venturi carrelet xiphoide (resume from state.pkl)
+[Wed 21:11:33] mp1-wide-x2-dyn-bmuon-mu: carrelet busy (12898 MiB), replaced by anchois
+[Wed 21:11:35] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 21:22:30] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi anchois xiphoide : restart on sacrum somme sternum temporal tibia venturi anchois xiphoide (resume from state.pkl)
+[Wed 21:30:10] mp1-wide-x2-dyn-bmuon-mu: anchois busy (12898 MiB), replaced by murene
+[Wed 21:30:12] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 21:41:37] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi murene xiphoide : restart on sacrum somme sternum temporal tibia venturi murene xiphoide (resume from state.pkl)
+[Wed 22:47:17] mp1-wide-x3-gradual-bmuon-mu: ranks missing on carmor pontiac cote axis landes cubitus ain simca skoda cuboide acromion finistere frontal humerus allier : restart on perone carmor pontiac cote axis landes cubitus ain simca skoda cuboide acromion finistere frontal humerus allier (resume from state.pkl)
+[Wed 22:48:27] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Wed 22:49:20] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat charente vendee apophyse cher creuse lada gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Wed 22:50:28] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault rolls rotule rover royce : restart on maserati moselle peugeot renault rolls rotule rover royce (resume from state.pkl)
+[Wed 22:51:14] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi murene xiphoide : restart on sacrum somme sternum temporal tibia venturi murene xiphoide (resume from state.pkl)
+[Wed 22:51:58] mp1-wide-x2-dyn-bmuon-mu: murene busy (3527 MiB), replaced by anchois
+[Wed 22:51:59] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 22:52:07] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali autruche kamiche epervier linotte coucou : restart on bengali autruche kamiche epervier linotte coucou rouloul sitelle (resume from state.pkl)
+[Wed 22:52:47] mp1-wide-x1.5-dyn-bmuon-mu: autruche busy (13076 MiB), replaced by harpie
+[Wed 22:52:51] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 23:03:40] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi anchois xiphoide : restart on sacrum somme sternum temporal tibia venturi anchois xiphoide (resume from state.pkl)
+[Wed 23:05:05] mp1-wide-x2-dyn-bmuon-mu: anchois busy (12900 MiB), replaced by mulet
+[Wed 23:05:06] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Wed 23:05:13] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie kamiche epervier linotte coucou rouloul sitelle : restart on bengali harpie kamiche epervier linotte coucou rouloul sitelle (resume from state.pkl)
+[Wed 23:05:53] mp1-wide-x1.5-dyn-bmuon-mu: kamiche busy (12845 MiB), replaced by quetzal
+[Wed 23:06:03] mp1-wide-x1.5-dyn-bmuon-mu: epervier busy (12825 MiB), replaced by urabu
+[Wed 23:06:18] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 23:17:08] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi mulet xiphoide : restart on sacrum somme sternum temporal tibia venturi mulet xiphoide (resume from state.pkl)
+[Wed 23:17:52] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu linotte coucou rouloul sitelle : restart on bengali harpie quetzal urabu linotte coucou rouloul sitelle (resume from state.pkl)
+[Wed 23:18:32] mp1-wide-x1.5-dyn-bmuon-mu: linotte busy (12825 MiB), replaced by perdrix
+[Wed 23:18:41] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 23:29:36] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu perdrix coucou rouloul sitelle : restart on bengali harpie quetzal urabu perdrix coucou rouloul sitelle (resume from state.pkl)
+[Wed 23:30:17] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 23:41:12] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu perdrix coucou rouloul sitelle : restart on bengali harpie quetzal urabu perdrix coucou rouloul sitelle (resume from state.pkl)
+[Wed 23:41:53] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Wed 23:52:49] mp1-wide-x1.5-dyn-bmuon-mu: unreachable rouloul (rebooting?), waiting
+[Thu 00:03:46] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu perdrix coucou rouloul sitelle : restart on bengali harpie quetzal urabu perdrix coucou rouloul sitelle (resume from state.pkl)
+[Thu 00:04:27] mp1-wide-x1.5-dyn-bmuon-mu: perdrix busy (12797 MiB), replaced by hibou
+[Thu 00:05:18] mp1-wide-x1.5-dyn-bmuon-mu: coucou busy (12817 MiB), replaced by traquet
+[Thu 00:05:20] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 00:15:56] mp1-wide-x3-dyn-bmuon-mu: ranks missing on ford : restart on volvo vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Thu 00:17:49] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu hibou traquet rouloul sitelle : restart on bengali harpie quetzal urabu hibou traquet rouloul sitelle (resume from state.pkl)
+[Thu 00:18:49] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 00:29:45] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu hibou traquet rouloul sitelle : restart on bengali harpie quetzal urabu hibou traquet rouloul sitelle (resume from state.pkl)
+[Thu 00:30:41] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 00:40:55] mp1-wide-x3-gradual-bmuon-mu: ranks missing on perone : restart on perone carmor pontiac cote axis landes cubitus ain simca skoda cuboide acromion finistere frontal humerus allier (resume from state.pkl)
+[Thu 00:42:36] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu hibou traquet rouloul sitelle : restart on bengali harpie quetzal urabu hibou traquet rouloul sitelle (resume from state.pkl)
+[Thu 00:43:33] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 00:54:30] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu hibou traquet rouloul sitelle : restart on bengali harpie quetzal urabu hibou traquet rouloul sitelle (resume from state.pkl)
+[Thu 00:55:45] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 01:06:40] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali harpie quetzal urabu hibou traquet rouloul sitelle : restart on bengali harpie quetzal urabu hibou traquet rouloul sitelle (resume from state.pkl)
+[Thu 01:07:19] mp1-wide-x1.5-dyn-bmuon-mu: harpie busy (22114 MiB), replaced by quiscale
+[Thu 01:07:41] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 01:18:38] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali quiscale quetzal urabu hibou traquet rouloul sitelle : restart on bengali quiscale quetzal urabu hibou traquet rouloul sitelle (resume from state.pkl)
+[Thu 01:19:53] mp1-wide-x1.5-dyn-bmuon-mu: rouloul busy (8667 MiB), replaced by coucou
+[Thu 01:19:55] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 01:30:52] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali quiscale quetzal urabu hibou traquet coucou sitelle : restart on bengali quiscale quetzal urabu hibou traquet coucou sitelle (resume from state.pkl)
+[Thu 01:32:01] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 01:42:58] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali quiscale quetzal urabu hibou traquet coucou sitelle : restart on bengali quiscale quetzal urabu hibou traquet coucou sitelle (resume from state.pkl)
+[Thu 01:44:13] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 01:55:12] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali quiscale quetzal urabu hibou traquet coucou sitelle : restart on bengali quiscale quetzal urabu hibou traquet coucou sitelle (resume from state.pkl)
+[Thu 01:56:23] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 02:07:21] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali quiscale quetzal urabu hibou traquet coucou sitelle : restart on bengali quiscale quetzal urabu hibou traquet coucou sitelle (resume from state.pkl)
+[Thu 02:08:00] mp1-wide-x1.5-dyn-bmuon-mu: quiscale busy (12877 MiB), replaced by rouloul
+[Thu 02:08:23] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 02:19:20] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali rouloul quetzal urabu hibou traquet coucou sitelle : restart on bengali rouloul quetzal urabu hibou traquet coucou sitelle (resume from state.pkl)
+[Thu 02:20:02] mp1-wide-x1.5-dyn-bmuon-mu: urabu busy (22072 MiB), replaced by autruche
+[Thu 02:20:12] mp1-wide-x1.5-dyn-bmuon-mu: hibou busy (12885 MiB), replaced by epervier
+[Thu 02:20:21] mp1-wide-x1.5-dyn-bmuon-mu: coucou busy (12861 MiB), replaced by kamiche
+[Thu 02:20:23] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 02:31:23] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali rouloul quetzal autruche epervier traquet kamiche sitelle : restart on bengali rouloul quetzal autruche epervier traquet kamiche sitelle (resume from state.pkl)
+[Thu 02:32:04] mp1-wide-x1.5-dyn-bmuon-mu: autruche busy (12837 MiB), replaced by linotte
+[Thu 02:32:08] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 02:43:05] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on bengali rouloul quetzal linotte epervier traquet kamiche sitelle : restart on bengali rouloul quetzal linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Thu 02:43:46] mp1-wide-x1.5-dyn-bmuon-mu: bengali busy (8643 MiB), replaced by coucou
+[Thu 02:43:55] mp1-wide-x1.5-dyn-bmuon-mu: rouloul busy (8659 MiB), replaced by nandou
+[Thu 02:44:04] mp1-wide-x1.5-dyn-bmuon-mu: quetzal busy (8653 MiB), replaced by quiscale
+[Thu 02:44:11] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Thu 02:55:06] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on coucou nandou quiscale linotte epervier traquet kamiche sitelle : restart on coucou nandou quiscale linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Thu 06:33:49] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Thu 06:34:42] mp1-wide-x3-dyn-bmuon-mu: ranks missing on volvo vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne : restart on volvo vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Thu 06:35:52] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault rolls rotule rover royce : restart on maserati moselle peugeot renault rolls rotule rover royce (resume from state.pkl)
+[Thu 06:36:39] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi mulet xiphoide : restart on sacrum somme sternum temporal tibia venturi mulet xiphoide (resume from state.pkl)
+[Thu 06:58:17] less than 30 min before the end of the window: guard paused until the next window
+[Thu 17:43:52] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends <outside the window>
+[Thu 18:34:02] window open again, ends Fri 27 Nov 07:25:00: guard resumes
+[Thu 18:34:14] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Thu 18:35:09] mp1-wide-x3-dyn-bmuon-mu: unreachable volvo (rebooting?), waiting
+[Thu 18:35:17] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault rolls rotule rover royce : restart on maserati moselle peugeot renault rolls rotule rover royce (resume from state.pkl)
+[Thu 18:36:06] mp1-wide-x2.5-dyn-bmuon-mu: rolls busy (3884 MiB), replaced by bugatti
+[Thu 18:36:09] mp1-wide-x2.5-dyn-bmuon-mu: start refused, will retry
+[Thu 18:36:16] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi mulet xiphoide : restart on sacrum somme sternum temporal tibia venturi mulet xiphoide (resume from state.pkl)
+[Thu 18:37:06] mp1-wide-x2-dyn-bmuon-mu: xiphoide busy (4267 MiB), replaced by dordogne
+[Thu 18:37:07] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Thu 18:37:15] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on coucou nandou quiscale linotte epervier traquet kamiche sitelle : restart on coucou nandou quiscale linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Thu 18:48:23] mp1-wide-x3-dyn-bmuon-mu: unreachable volvo (rebooting?), waiting
+[Thu 18:48:30] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault bugatti rotule rover royce : restart on maserati moselle peugeot renault bugatti rotule rover royce (resume from state.pkl)
+[Thu 18:49:14] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme sternum temporal tibia venturi mulet dordogne : restart on sacrum somme sternum temporal tibia venturi mulet dordogne (resume from state.pkl)
+[Thu 18:50:44] mp1-wide-x2-dyn-bmuon-mu: sternum busy (9558 MiB), replaced by metacarpe
+[Thu 18:50:48] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Thu 19:08:34] mp1-wide-x3-dyn-bmuon-mu: volvo unreachable for 15 min, replaced by tarse
+[Thu 19:08:34] mp1-wide-x3-dyn-bmuon-mu: ranks missing on vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne volvo: restart on tarse vosges coccyx fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Thu 19:09:39] mp1-wide-x3-dyn-bmuon-mu: coccyx busy (14084 MiB), replaced by tarse
+[Thu 19:10:41] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 19:10:55] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme metacarpe temporal tibia venturi mulet dordogne : restart on sacrum somme metacarpe temporal tibia venturi mulet dordogne (resume from state.pkl)
+[Thu 19:11:46] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Thu 19:22:36] mp1-wide-x3-dyn-bmuon-mu: volvo unreachable for 15 min, replaced by bentley
+[Thu 19:22:36] mp1-wide-x3-dyn-bmuon-mu: ranks missing on vosges tarse fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne volvo: restart on bentley vosges tarse fiat ford charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Thu 19:23:53] mp1-wide-x3-dyn-bmuon-mu: ford busy (3889 MiB), replaced by bentley
+[Thu 19:24:49] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 19:25:05] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme metacarpe temporal tibia venturi mulet albatros : restart on sacrum somme metacarpe temporal tibia venturi mulet albatros (resume from state.pkl)
+[Thu 19:36:36] mp1-wide-x3-dyn-bmuon-mu: no idle host to replace volvo, waiting
+[Thu 19:47:36] mp1-wide-x3-dyn-bmuon-mu: no idle host to replace volvo, waiting
+[Thu 19:58:21] mp1-wide-x3-dyn-bmuon-mu: ranks missing on autruche vosges tarse fiat bentley charente vendee apophyse cher creuse lada gironde jaguar jura loire marne : restart on autruche vosges tarse fiat bentley charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Thu 19:59:59] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 20:10:45] mp1-wide-x3-dyn-bmuon-mu: ranks missing on autruche vosges tarse fiat bentley charente vendee apophyse cher creuse lada gironde jaguar jura loire marne : restart on autruche vosges tarse fiat bentley charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Thu 20:12:23] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 20:23:10] mp1-wide-x3-dyn-bmuon-mu: ranks missing on autruche vosges tarse fiat bentley charente vendee apophyse cher creuse lada gironde jaguar jura loire marne : restart on autruche vosges tarse fiat bentley charente vendee apophyse cher creuse lada gironde jaguar jura loire marne (resume from state.pkl)
+[Thu 20:24:06] mp1-wide-x3-dyn-bmuon-mu: autruche busy (8679 MiB), replaced by bengali
+[Thu 20:24:58] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 20:35:44] mp1-wide-x3-dyn-bmuon-mu: ranks missing on bengali vosges tarse fiat bentley charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne : restart on bengali vosges tarse fiat bentley charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Thu 20:47:33] mp1-wide-x3-dyn-bmuon-mu: ranks missing on bentley : restart on bengali vosges tarse fiat bentley charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Thu 20:48:37] mp1-wide-x3-dyn-bmuon-mu: bentley busy (14439 MiB), replaced by cher
+[Thu 20:48:46] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 20:59:31] mp1-wide-x3-dyn-bmuon-mu: ranks missing on bengali vosges tarse fiat cher charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne : restart on bengali vosges tarse fiat cher charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Thu 21:11:15] mp1-wide-x3-dyn-bmuon-mu: ranks missing on cher : restart on bengali vosges tarse fiat cher charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Thu 21:12:20] mp1-wide-x3-dyn-bmuon-mu: cher busy (14070 MiB), replaced by dordogne
+[Thu 21:12:30] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 21:23:14] mp1-wide-x3-dyn-bmuon-mu: ranks missing on bengali vosges tarse fiat dordogne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne : restart on bengali vosges tarse fiat dordogne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Thu 21:24:20] mp1-wide-x3-dyn-bmuon-mu: dordogne busy (14481 MiB), replaced by essonne
+[Thu 21:24:29] mp1-wide-x3-dyn-bmuon-mu: start refused, will retry
+[Thu 21:35:14] mp1-wide-x3-dyn-bmuon-mu: ranks missing on bengali vosges tarse fiat essonne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne : restart on bengali vosges tarse fiat essonne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Fri 00:38:59] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Fri 00:39:57] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault bugatti rotule rover royce : restart on maserati moselle peugeot renault bugatti rotule rover royce (resume from state.pkl)
+[Fri 00:40:52] mp1-wide-x2.5-dyn-bmuon-mu: start refused, will retry
+[Fri 00:40:59] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme metacarpe temporal tibia venturi mulet albatros : restart on sacrum somme metacarpe temporal tibia venturi mulet albatros (resume from state.pkl)
+[Fri 00:41:47] mp1-wide-x2-dyn-bmuon-mu: metacarpe busy (4788 MiB), replaced by bentley
+[Fri 00:41:51] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Fri 00:41:59] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on coucou nandou quiscale linotte epervier traquet kamiche sitelle : restart on coucou nandou quiscale linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Fri 00:53:14] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault bugatti rotule rover royce : restart on maserati moselle peugeot renault bugatti rotule rover royce (resume from state.pkl)
+[Fri 00:53:59] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme bentley temporal tibia venturi mulet albatros : restart on sacrum somme bentley temporal tibia venturi mulet albatros (resume from state.pkl)
+[Fri 00:54:48] mp1-wide-x2-dyn-bmuon-mu: bentley busy (14444 MiB), replaced by cher
+[Fri 00:55:03] mp1-wide-x2-dyn-bmuon-mu: albatros busy (12837 MiB), replaced by autruche
+[Fri 00:55:03] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Fri 01:05:47] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme cher temporal tibia venturi mulet autruche : restart on sacrum somme cher temporal tibia venturi mulet autruche (resume from state.pkl)
+[Fri 06:39:20] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Fri 06:40:13] mp1-wide-x3-dyn-bmuon-mu: ranks missing on bengali vosges tarse fiat essonne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne : restart on bengali vosges tarse fiat essonne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Fri 06:41:22] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault bugatti rotule rover royce : restart on maserati moselle peugeot renault bugatti rotule rover royce (resume from state.pkl)
+[Fri 06:42:08] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme cher temporal tibia venturi mulet autruche : restart on sacrum somme cher temporal tibia venturi mulet autruche (resume from state.pkl)
+[Fri 06:42:54] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on coucou nandou quiscale linotte epervier traquet kamiche sitelle : restart on coucou nandou quiscale linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Fri 07:04:18] less than 30 min before the end of the window: guard paused until the next window
+[Fri 10:29:30] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends <outside the window>
+[Fri 18:00:50] window open again, ends Mon 30 Nov 07:25:00: guard resumes
+[Fri 18:01:05] mp1-arch-x1.5-pruned-scratch: ranks missing on niva radius astragale malleole mazda parietal phalange porsche : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Fri 18:02:04] mp1-wide-x3-dyn-bmuon-mu: ranks missing on bengali vosges tarse fiat essonne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne : restart on bengali vosges tarse fiat essonne charente vendee apophyse harpie hibou lada jabiru jaguar jura loire marne (resume from state.pkl)
+[Fri 18:03:15] mp1-wide-x2.5-dyn-bmuon-mu: ranks missing on maserati moselle peugeot renault bugatti rotule rover royce : restart on maserati moselle peugeot renault bugatti rotule rover royce (resume from state.pkl)
+[Fri 18:04:03] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme cher temporal tibia venturi mulet autruche : restart on sacrum somme cher temporal tibia venturi mulet autruche (resume from state.pkl)
+[Fri 18:04:51] mp1-wide-x2-dyn-bmuon-mu: cher busy (14496 MiB), replaced by creuse
+[Fri 18:05:46] mp1-wide-x2-dyn-bmuon-mu: autruche busy (14399 MiB), replaced by ombrette
+[Fri 18:05:47] mp1-wide-x2-dyn-bmuon-mu: start refused, will retry
+[Fri 18:05:54] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on coucou nandou quiscale linotte epervier traquet kamiche sitelle : restart on coucou nandou quiscale linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Fri 18:06:35] mp1-wide-x1.5-dyn-bmuon-mu: coucou busy (13119 MiB), replaced by perdrix
+[Fri 18:06:41] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Fri 18:17:21] mp1-wide-x2-dyn-bmuon-mu: ranks missing on sacrum somme creuse temporal tibia venturi mulet ombrette : restart on sacrum somme creuse temporal tibia venturi mulet ombrette (resume from state.pkl)
+[Fri 18:18:06] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on perdrix nandou quiscale linotte epervier traquet kamiche sitelle : restart on perdrix nandou quiscale linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Fri 18:18:44] mp1-wide-x1.5-dyn-bmuon-mu: perdrix busy (15171 MiB), replaced by quetzal
+[Fri 18:18:51] mp1-wide-x1.5-dyn-bmuon-mu: start refused, will retry
+[Fri 18:29:36] mp1-wide-x1.5-dyn-bmuon-mu: ranks missing on quetzal nandou quiscale linotte epervier traquet kamiche sitelle : restart on quetzal nandou quiscale linotte epervier traquet kamiche sitelle (resume from state.pkl)
+[Fri 19:12:45] mp1-arch-x1.5-pruned-scratch: ranks missing on malleole : restart on niva radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Fri 19:56:42] mp1-arch-x1.5-pruned-scratch: unreachable niva (rebooting?), waiting
+[Fri 20:07:38] mp1-arch-x1.5-pruned-scratch: unreachable niva (rebooting?), waiting
+[Fri 20:18:57] mp1-arch-x1.5-pruned-scratch: niva unreachable for 15 min, replaced by cher
+[Fri 20:18:57] mp1-arch-x1.5-pruned-scratch: ranks missing on  niva: restart on cher radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Fri 23:05:07] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Fri 23:29:36] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Sat 00:00:03] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Sat 00:35:25] mp1-wide-x1.5-dynB-bmuon-mu: unreachable lotte (rebooting?), waiting
+[Sat 00:46:53] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on lotte : restart on anguille barbue gardon lieu lotte requin silure loriol (resume from state.pkl)
+[Sat 00:59:25] mp1-wide-x2-dynC-bmuon-mu: ranks missing on astragale : restart on cher radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Sat 11:22:37] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Sat 12:10:52] mp1-wide-x3-dynB-bmuon-mu: unreachable maserati (rebooting?), waiting
+[Sat 14:50:36] mp1-wide-x1.5-dynB-bmuon-mu: unreachable lotte (rebooting?), waiting
+[Sat 15:01:08] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on truite moselle : restart on truite moselle perone peugeot pontiac renault rolls rotule (resume from state.pkl)
+[Sat 15:02:08] mp1-wide-x2.5-dynA-bmuon-mu: truite busy (5361 MiB), replaced by bentley
+[Sat 15:02:41] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Sat 15:03:00] mp1-wide-x3-dynA-bmuon-mu: ranks missing on ablette : restart on acromion ain allier apophyse axis ablette bugatti cadillac carmor charente chrysler coccyx cote creuse cubitus sole (resume from state.pkl)
+[Sat 15:04:50] mp1-wide-x3-dynA-bmuon-mu: start refused, will retry
+[Sat 15:05:15] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on lotte : restart on anguille barbue lieu lotte requin silure coucou loriol (resume from state.pkl)
+[Sat 15:06:16] mp1-wide-x1.5-dynB-bmuon-mu: lotte busy (15136 MiB), replaced by gironde
+[Sat 15:06:20] mp1-wide-x1.5-dynB-bmuon-mu: start refused, will retry
+[Sat 15:16:54] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on bentley moselle perone peugeot pontiac renault rolls rotule : restart on bentley moselle perone peugeot pontiac renault rolls rotule (resume from state.pkl)
+[Sat 15:17:56] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Sat 15:19:15] mp1-wide-x3-dynA-bmuon-mu: ranks missing on acromion ain allier apophyse axis ablette bugatti cadillac carmor charente chrysler coccyx cote creuse cubitus sole : restart on acromion ain allier apophyse axis ablette bugatti cadillac carmor charente chrysler coccyx cote creuse cubitus sole (resume from state.pkl)
+[Sat 15:20:35] mp1-wide-x3-dynA-bmuon-mu: ablette busy (9903 MiB), replaced by rouloul
+[Sat 15:22:02] mp1-wide-x3-dynA-bmuon-mu: start refused, will retry
+[Sat 15:22:31] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on anguille barbue lieu gironde requin silure coucou loriol : restart on anguille barbue lieu gironde requin silure coucou loriol (resume from state.pkl)
+[Sat 15:24:03] mp1-wide-x1.5-dynB-bmuon-mu: start refused, will retry
+[Sat 15:34:40] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on bentley moselle perone peugeot pontiac renault rolls rotule : restart on bentley moselle perone peugeot pontiac renault rolls rotule (resume from state.pkl)
+[Sat 15:36:12] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Sat 15:36:34] mp1-wide-x3-dynA-bmuon-mu: ranks missing on acromion ain allier apophyse axis rouloul bugatti cadillac carmor charente chrysler coccyx cote creuse cubitus sole : restart on acromion ain allier apophyse axis rouloul bugatti cadillac carmor charente chrysler coccyx cote creuse cubitus sole (resume from state.pkl)
+[Sat 15:41:30] mp1-wide-x3-dynA-bmuon-mu: start refused, will retry
+[Sat 15:41:57] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on anguille barbue lieu gironde requin silure coucou loriol : restart on anguille barbue lieu gironde requin silure coucou loriol (resume from state.pkl)
+[Sat 15:46:04] mp1-wide-x1.5-dynB-bmuon-mu: start refused, will retry
+[Sat 15:56:38] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on bentley moselle perone peugeot pontiac renault rolls rotule : restart on bentley moselle perone peugeot pontiac renault rolls rotule (resume from state.pkl)
+[Sat 15:58:21] mp1-wide-x2.5-dynA-bmuon-mu: bentley busy (9704 MiB), replaced by verdier
+[Sat 16:01:03] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Sat 16:01:23] mp1-wide-x3-dynA-bmuon-mu: ranks missing on acromion ain allier apophyse axis rouloul bugatti cadillac carmor charente chrysler coccyx cote creuse cubitus sole : restart on acromion ain allier apophyse axis rouloul bugatti cadillac carmor charente chrysler coccyx cote creuse cubitus sole (resume from state.pkl)
+[Sat 16:05:21] mp1-wide-x3-dynA-bmuon-mu: cadillac busy (17079 MiB), replaced by autruche
+[Sat 16:08:55] mp1-wide-x3-dynA-bmuon-mu: start refused, will retry
+[Sat 16:09:21] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on anguille barbue lieu gironde requin silure coucou loriol : restart on anguille barbue lieu gironde requin silure coucou loriol (resume from state.pkl)
+[Sat 16:13:03] mp1-wide-x1.5-dynB-bmuon-mu: start refused, will retry
+[Sat 16:23:35] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on verdier moselle perone peugeot pontiac renault rolls rotule : restart on verdier moselle perone peugeot pontiac renault rolls rotule (resume from state.pkl)
+[Sat 17:06:53] mp1-wide-x2.5-dynA-bmuon-mu: renault busy (18798 MiB), replaced by ferrari
+[Sat 17:07:31] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Sat 17:07:55] mp1-wide-x3-dynA-bmuon-mu: ranks missing on acromion ain allier apophyse axis rouloul bugatti autruche carmor charente chrysler coccyx cote creuse cubitus sole : restart on acromion ain allier apophyse axis rouloul bugatti autruche carmor charente chrysler coccyx cote creuse cubitus sole (resume from state.pkl)
+[Sat 17:09:22] mp1-wide-x3-dynA-bmuon-mu: acromion busy (17583 MiB), replaced by tarse
+[Sat 17:15:41] mp1-wide-x3-dynA-bmuon-mu: start refused, will retry
+[Sat 17:16:08] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on anguille barbue lieu gironde requin silure coucou loriol : restart on anguille barbue lieu gironde requin silure coucou loriol (resume from state.pkl)
+[Sat 17:19:49] mp1-wide-x1.5-dynB-bmuon-mu: start refused, will retry
+[Sat 17:30:22] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on verdier moselle perone peugeot pontiac ferrari rolls rotule : restart on verdier moselle perone peugeot pontiac ferrari rolls rotule (resume from state.pkl)
+[Sat 17:31:30] mp1-wide-x2.5-dynA-bmuon-mu: perone busy (17583 MiB), replaced by volvo
+[Sat 17:32:03] mp1-wide-x2.5-dynA-bmuon-mu: peugeot busy (17562 MiB), replaced by temporal
+[Sat 17:32:34] mp1-wide-x2.5-dynA-bmuon-mu: pontiac busy (17563 MiB), replaced by urabu
+[Sat 17:33:04] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Sat 17:33:23] mp1-wide-x3-dynA-bmuon-mu: ranks missing on tarse ain allier apophyse axis rouloul bugatti autruche carmor charente chrysler coccyx cote creuse cubitus sole : restart on tarse ain allier apophyse axis rouloul bugatti autruche carmor charente chrysler coccyx cote creuse cubitus sole (resume from state.pkl)
+[Sat 17:34:42] mp1-wide-x3-dynA-bmuon-mu: ain busy (17582 MiB), replaced by metacarpe
+[Sat 17:37:17] mp1-wide-x3-dynA-bmuon-mu: bugatti busy (17562 MiB), replaced by roussette
+[Sat 17:41:00] mp1-wide-x3-dynA-bmuon-mu: start refused, will retry
+[Sat 17:41:28] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on anguille barbue lieu gironde requin silure coucou loriol : restart on anguille barbue lieu gironde requin silure coucou loriol (resume from state.pkl)
+[Sat 17:45:11] mp1-wide-x1.5-dynB-bmuon-mu: start refused, will retry
+[Sat 17:55:45] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on verdier moselle volvo temporal urabu ferrari rolls rotule : restart on verdier moselle volvo temporal urabu ferrari rolls rotule (resume from state.pkl)
+[Sat 17:57:16] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Sat 17:57:38] mp1-wide-x3-dynA-bmuon-mu: ranks missing on tarse metacarpe allier apophyse axis rouloul roussette autruche carmor charente chrysler coccyx cote creuse cubitus sole : restart on tarse metacarpe allier apophyse axis rouloul roussette autruche carmor charente chrysler coccyx cote creuse cubitus sole (resume from state.pkl)
+[Sat 18:03:28] mp1-wide-x3-dynA-bmuon-mu: start refused, will retry
+[Sat 18:03:54] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on anguille barbue lieu gironde requin silure coucou loriol : restart on anguille barbue lieu gironde requin silure coucou loriol (resume from state.pkl)
+[Sat 18:07:39] mp1-wide-x1.5-dynB-bmuon-mu: start refused, will retry
+[Sat 18:24:56] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Sat 18:37:32] mp1-wide-x2-dynC-bmuon-mu: unreachable porsche (rebooting?), waiting
+[Sat 18:48:21] mp1-wide-x2.5-dynB-bmuon-mu: unreachable rover royce simca skoda (rebooting?), waiting
+[Sat 18:49:04] mp1-wide-x3-dynB-bmuon-mu: unreachable jaguar lada (rebooting?), waiting
+[Sat 18:49:39] mp1-wide-x2-dynC-bmuon-mu: ranks missing on cher radius astragale malleole mazda phalange porsche : restart on cher radius astragale malleole mazda parietal phalange porsche (resume from state.pkl)
+[Sat 18:50:38] mp1-wide-x2-dynC-bmuon-mu: cher busy (4125 MiB), replaced by niva
+[Sat 18:51:08] mp1-wide-x2-dynC-bmuon-mu: radius busy (3052 MiB), replaced by renault
+[Sat 18:51:39] mp1-wide-x2-dynC-bmuon-mu: astragale busy (4125 MiB), replaced by rouloul
+[Sat 18:53:04] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 19:03:17] mp1-wide-x2.5-dynB-bmuon-mu: ranks missing on rover royce sacrum simca skoda sternum : restart on rover royce sacrum simca skoda somme sternum saumon (resume from state.pkl)
+[Sat 19:04:17] mp1-wide-x2.5-dynB-bmuon-mu: sacrum busy (5799 MiB), replaced by bentley
+[Sat 19:04:50] mp1-wide-x2.5-dynB-bmuon-mu: sternum busy (7160 MiB), replaced by bugatti
+[Sat 19:05:20] mp1-wide-x2.5-dynB-bmuon-mu: saumon busy (3732 MiB), replaced by sole
+[Sat 19:05:21] mp1-wide-x2.5-dynB-bmuon-mu: start refused, will retry
+[Sat 19:06:04] mp1-wide-x3-dynB-bmuon-mu: unreachable fiat maserati (rebooting?), waiting
+[Sat 19:06:47] mp1-wide-x2-dynC-bmuon-mu: unreachable mazda (rebooting?), waiting
+[Sat 19:17:00] mp1-wide-x2.5-dynB-bmuon-mu: ranks missing on rover royce bentley simca skoda somme bugatti sole : restart on rover royce bentley simca skoda somme bugatti sole (resume from state.pkl)
+[Sat 19:18:01] mp1-wide-x3-dynB-bmuon-mu: ranks missing on tibia doubs essonne fiat finistere femur vendee humerus jaguar jura lada landes loire marne maserati : restart on tibia doubs essonne fiat finistere ford femur vendee humerus jaguar jura lada landes loire marne maserati (resume from state.pkl)
+[Sat 19:19:36] mp1-wide-x2-dynC-bmuon-mu: ranks missing on niva renault rouloul malleole mazda parietal phalange porsche : restart on niva renault rouloul malleole mazda parietal phalange porsche (resume from state.pkl)
+[Sat 19:20:42] mp1-wide-x2-dynC-bmuon-mu: malleole busy (3052 MiB), replaced by peugeot
+[Sat 19:21:13] mp1-wide-x2-dynC-bmuon-mu: phalange busy (3052 MiB), replaced by rolls
+[Sat 19:21:15] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 19:32:26] mp1-wide-x2-dynC-bmuon-mu: ranks missing on niva renault rouloul peugeot mazda parietal rolls porsche : restart on niva renault rouloul peugeot mazda parietal rolls porsche (resume from state.pkl)
+[Sat 19:33:18] mp1-wide-x2-dynC-bmuon-mu: niva busy (17494 MiB), replaced by apophyse
+[Sat 19:33:40] mp1-wide-x2-dynC-bmuon-mu: renault busy (11636 MiB), replaced by astragale
+[Sat 19:34:22] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 19:45:34] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse astragale rouloul peugeot mazda parietal rolls porsche : restart on apophyse astragale rouloul peugeot mazda parietal rolls porsche (resume from state.pkl)
+[Sat 19:47:34] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 19:58:48] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse astragale rouloul peugeot mazda parietal rolls porsche : restart on apophyse astragale rouloul peugeot mazda parietal rolls porsche (resume from state.pkl)
+[Sat 19:59:40] mp1-wide-x2-dynC-bmuon-mu: astragale busy (8217 MiB), replaced by urabu
+[Sat 20:01:15] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 20:12:30] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse urabu rouloul peugeot mazda parietal rolls porsche : restart on apophyse urabu rouloul peugeot mazda parietal rolls porsche (resume from state.pkl)
+[Sat 20:13:24] mp1-wide-x2-dynC-bmuon-mu: urabu busy (9431 MiB), replaced by gironde
+[Sat 20:13:50] mp1-wide-x2-dynC-bmuon-mu: mazda busy (7160 MiB), replaced by metacarpe
+[Sat 20:14:59] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 20:26:16] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse gironde rouloul peugeot metacarpe parietal rolls porsche : restart on apophyse gironde rouloul peugeot metacarpe parietal rolls porsche (resume from state.pkl)
+[Sat 20:27:34] mp1-wide-x2-dynC-bmuon-mu: rolls busy (3654 MiB), replaced by sternum
+[Sat 20:27:57] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 20:39:12] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse gironde rouloul peugeot metacarpe parietal sternum porsche : restart on apophyse gironde rouloul peugeot metacarpe parietal sternum porsche (resume from state.pkl)
+[Sat 20:40:31] mp1-wide-x2-dynC-bmuon-mu: sternum busy (3654 MiB), replaced by moselle
+[Sat 20:40:58] mp1-wide-x2-dynC-bmuon-mu: porsche busy (17496 MiB), replaced by tarse
+[Sat 20:40:59] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 20:52:09] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse gironde rouloul peugeot metacarpe parietal moselle tarse : restart on apophyse gironde rouloul peugeot metacarpe parietal moselle tarse (resume from state.pkl)
+[Sat 20:53:01] mp1-wide-x2-dynC-bmuon-mu: gironde busy (15252 MiB), replaced by astragale
+[Sat 20:54:41] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 21:05:53] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse astragale rouloul peugeot metacarpe parietal moselle tarse : restart on apophyse astragale rouloul peugeot metacarpe parietal moselle tarse (resume from state.pkl)
+[Sat 21:07:07] mp1-wide-x2-dynC-bmuon-mu: metacarpe busy (3654 MiB), replaced by mazda
+[Sat 21:07:29] mp1-wide-x2-dynC-bmuon-mu: parietal busy (3533 MiB), replaced by radius
+[Sat 21:07:51] mp1-wide-x2-dynC-bmuon-mu: moselle busy (3654 MiB), replaced by malleole
+[Sat 21:08:13] mp1-wide-x2-dynC-bmuon-mu: tarse busy (3638 MiB), replaced by rolls
+[Sat 21:08:13] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 21:19:23] mp1-wide-x2-dynC-bmuon-mu: ranks missing on apophyse astragale rouloul peugeot mazda radius malleole rolls : restart on apophyse astragale rouloul peugeot mazda radius malleole rolls (resume from state.pkl)
+[Sat 21:21:33] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Sat 21:35:21] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Sat 21:58:05] mp1-wide-x1.5-dynA-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Sat 21:58:12] mp1-wide-x1.5-dynB-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Sat 21:58:13] mp1-wide-x2-dynA-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Sat 21:58:13] mp1-wide-x2-dynB-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Sat 21:58:13] mp1-wide-x2-dynC-bmuon-mu: gateway unreachable, cannot check (will retry)
+[Sat 23:52:38] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Sun 01:01:10] mp1-wide-x3-dynB-bmuon-mu: unreachable ford (rebooting?), waiting
+[Sun 01:12:24] mp1-wide-x3-dynB-bmuon-mu: unreachable ford (rebooting?), waiting
+[Sun 01:24:07] mp1-wide-x3-dynB-bmuon-mu: ford unreachable for 15 min, replaced by sacrum
+[Sun 01:24:07] mp1-wide-x3-dynB-bmuon-mu: ranks missing on  ford: restart on doubs ferrari sacrum niva parietal phalange porsche radius renault rolls hollande irlande islande lituanie monaco suede (resume from state.pkl)
+[Sun 01:25:34] mp1-wide-x3-dynB-bmuon-mu: porsche busy (848 MiB), replaced by sacrum
+[Sun 01:25:41] mp1-wide-x3-dynB-bmuon-mu: start refused, will retry
+[Sun 01:37:23] mp1-wide-x3-dynB-bmuon-mu: ford unreachable for 15 min, replaced by venturi
+[Sun 01:37:23] mp1-wide-x3-dynB-bmuon-mu: ranks missing on doubs ferrari niva parietal phalange sacrum radius renault rolls hollande irlande islande lituanie monaco suede ford: restart on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande irlande islande lituanie monaco suede (resume from state.pkl)
+[Sun 04:58:57] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau carrelet : restart on anchois barbeau brochet carrelet gymnote mulet murene thon (resume from state.pkl)
+[Sun 05:00:27] mp1-wide-x1.5-dynA-bmuon-mu: gymnote busy (2908 MiB), replaced by verdier
+[Sun 05:00:56] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 05:12:10] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 05:13:15] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 05:24:26] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 05:26:16] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 05:37:30] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 05:39:02] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 05:50:12] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 05:51:18] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 06:02:28] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 06:03:34] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 06:14:46] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 06:15:51] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 06:27:04] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 06:28:10] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 06:39:23] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 06:40:29] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 06:51:39] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 06:52:46] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 07:03:56] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 07:05:02] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 07:16:13] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 07:17:20] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 07:28:31] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 07:29:37] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 07:40:47] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 07:41:53] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 07:53:04] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 07:54:10] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 08:05:20] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 08:06:27] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 08:17:37] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 08:18:43] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 08:29:59] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 08:31:05] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 08:42:16] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 08:43:21] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 08:54:31] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 08:55:38] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 09:06:47] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 09:07:54] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 09:19:06] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 09:21:55] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 09:33:09] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 09:35:32] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 09:46:47] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 09:49:11] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Sun 10:00:21] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 10:12:09] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on carrelet : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 11:30:59] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on carrelet : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Sun 13:40:03] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends Mon 30 Nov 07:25:00
+[Sun 21:32:25] mp1-wide-x3-dynB-bmuon-mu: unreachable irlande (rebooting?), waiting
+[Sun 21:43:47] mp1-wide-x3-dynB-bmuon-mu: unreachable irlande (rebooting?), waiting
+[Sun 21:55:36] mp1-wide-x3-dynB-bmuon-mu: irlande unreachable for 15 min, replaced by anguille
+[Sun 21:55:36] mp1-wide-x3-dynB-bmuon-mu: ranks missing on  irlande: restart on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande anguille islande lituanie monaco suede (resume from state.pkl)
+[Mon 00:33:35] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on humerus jaguar jura lada landes loire marne maserati : restart on humerus jaguar jura lada landes loire marne maserati (resume from state.pkl)
+[Mon 00:34:21] mp1-wide-x2.5-dynB-bmuon-mu: ranks missing on rover royce bentley simca skoda somme bugatti sole : restart on rover royce bentley simca skoda somme bugatti sole (resume from state.pkl)
+[Mon 00:35:13] mp1-wide-x3-dynB-bmuon-mu: ranks missing on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande anguille islande lituanie monaco suede : restart on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande anguille islande lituanie monaco suede (resume from state.pkl)
+[Mon 00:36:23] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau brochet carrelet verdier mulet murene thon : restart on anchois barbeau brochet carrelet verdier mulet murene thon (resume from state.pkl)
+[Mon 00:37:25] mp1-wide-x1.5-dynA-bmuon-mu: brochet busy (2494 MiB), replaced by rotule
+[Mon 00:37:32] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Mon 00:37:40] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on barlia gennaria ipsea isotria lycaste malaxis pogonia calanthe : restart on barlia gennaria ipsea isotria lycaste malaxis pogonia calanthe (resume from state.pkl)
+[Mon 00:39:08] mp1-wide-x2-dynA-bmuon-mu: ranks missing on albatros epervier harpie hibou jabiru kamiche linotte nandou : restart on albatros epervier harpie hibou jabiru kamiche linotte nandou (resume from state.pkl)
+[Mon 00:41:12] mp1-wide-x2-dynB-bmuon-mu: ranks missing on ombrette perdrix quetzal quiscale sitelle traquet bengali mouette : restart on ombrette perdrix quetzal quiscale sitelle traquet bengali mouette (resume from state.pkl)
+[Mon 00:42:36] mp1-wide-x2-dynC-bmuon-mu: ranks missing on tibia essonne fiat finistere femur vendee belgique groenland : restart on tibia essonne fiat finistere femur vendee belgique groenland (resume from state.pkl)
+[Mon 00:43:39] mp1-wide-x2-dynC-bmuon-mu: vendee busy (619 MiB), replaced by temporal
+[Mon 00:43:42] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Mon 00:54:23] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau rotule carrelet verdier mulet murene thon : restart on anchois barbeau rotule carrelet verdier mulet murene thon (resume from state.pkl)
+[Mon 00:55:30] mp1-wide-x2-dynC-bmuon-mu: ranks missing on tibia essonne fiat finistere femur temporal belgique groenland : restart on tibia essonne fiat finistere femur temporal belgique groenland (resume from state.pkl)
+[Mon 00:56:32] mp1-wide-x2-dynC-bmuon-mu: essonne busy (707 MiB), replaced by volvo
+[Mon 00:56:38] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Mon 01:07:28] mp1-wide-x1.5-dynA-bmuon-mu: unreachable carrelet (rebooting?), waiting
+[Mon 01:08:00] mp1-wide-x2-dynC-bmuon-mu: ranks missing on tibia volvo fiat finistere femur temporal belgique groenland : restart on tibia volvo fiat finistere femur temporal belgique groenland (resume from state.pkl)
+[Mon 01:09:05] mp1-wide-x2-dynC-bmuon-mu: volvo busy (12867 MiB), replaced by xiphoide
+[Mon 01:09:11] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Mon 01:19:50] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on carrelet : restart on anchois barbeau rotule carrelet verdier mulet murene thon (resume from state.pkl)
+[Mon 01:20:54] mp1-wide-x1.5-dynA-bmuon-mu: verdier busy (1151 MiB), replaced by urabu
+[Mon 01:20:57] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Mon 01:21:25] mp1-wide-x2-dynC-bmuon-mu: ranks missing on tibia xiphoide fiat finistere femur temporal belgique groenland : restart on tibia xiphoide fiat finistere femur temporal belgique groenland (resume from state.pkl)
+[Mon 01:32:41] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau rotule carrelet urabu mulet murene thon : restart on anchois barbeau rotule carrelet urabu mulet murene thon (resume from state.pkl)
+[Mon 05:49:19] mp1-wide-x3-dynB-bmuon-mu: every rank is up but log.jsonl has not moved for 47 min: stuck, restart
+[Mon 05:49:19] mp1-wide-x3-dynB-bmuon-mu: ranks missing on  : restart on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande anguille islande lituanie monaco suede (resume from state.pkl)
+[Mon 06:34:26] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on humerus jaguar jura lada landes loire marne maserati : restart on humerus jaguar jura lada landes loire marne maserati (resume from state.pkl)
+[Mon 06:35:10] mp1-wide-x2.5-dynB-bmuon-mu: ranks missing on rover royce bentley simca skoda somme bugatti sole : restart on rover royce bentley simca skoda somme bugatti sole (resume from state.pkl)
+[Mon 06:36:02] mp1-wide-x3-dynB-bmuon-mu: ranks missing on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande anguille islande lituanie monaco suede : restart on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande anguille islande lituanie monaco suede (resume from state.pkl)
+[Mon 06:37:14] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau rotule carrelet urabu mulet murene thon : restart on anchois barbeau rotule carrelet urabu mulet murene thon (resume from state.pkl)
+[Mon 06:38:00] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on barlia gennaria ipsea isotria lycaste malaxis pogonia calanthe : restart on barlia gennaria ipsea isotria lycaste malaxis pogonia calanthe (resume from state.pkl)
+[Mon 06:38:47] mp1-wide-x2-dynA-bmuon-mu: ranks missing on albatros epervier harpie hibou jabiru kamiche linotte nandou : restart on albatros epervier harpie hibou jabiru kamiche linotte nandou (resume from state.pkl)
+[Mon 06:39:33] mp1-wide-x2-dynB-bmuon-mu: ranks missing on ombrette perdrix quetzal quiscale sitelle traquet bengali mouette : restart on ombrette perdrix quetzal quiscale sitelle traquet bengali mouette (resume from state.pkl)
+[Mon 06:40:17] mp1-wide-x2-dynC-bmuon-mu: ranks missing on tibia xiphoide fiat finistere femur temporal belgique groenland : restart on tibia xiphoide fiat finistere femur temporal belgique groenland (resume from state.pkl)
+[Mon 06:51:34] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on carrelet : restart on anchois barbeau rotule carrelet urabu mulet murene thon (resume from state.pkl)
+[Mon 07:02:40] less than 30 min before the end of the window: guard paused until the next window
+[Mon 09:59:04] guard started, plan bmuon/experiments/wide_arch_runs.yml, current window ends <outside the window>
+[Mon 18:30:36] window open again, ends Tue 01 Dec 07:25:00: guard resumes
+[Mon 18:30:49] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on humerus jaguar jura lada landes loire marne maserati : restart on humerus jaguar jura lada landes loire marne maserati (resume from state.pkl)
+[Mon 18:31:42] mp1-wide-x2.5-dynA-bmuon-mu: humerus busy (16592 MiB), replaced by apophyse
+[Mon 18:31:48] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Mon 18:31:55] mp1-wide-x2.5-dynB-bmuon-mu: ranks missing on rover royce bentley simca skoda somme bugatti sole : restart on rover royce bentley simca skoda somme bugatti sole (resume from state.pkl)
+[Mon 18:32:49] mp1-wide-x2.5-dynB-bmuon-mu: bentley busy (1946 MiB), replaced by astragale
+[Mon 18:32:54] mp1-wide-x2.5-dynB-bmuon-mu: start refused, will retry
+[Mon 18:33:09] mp1-wide-x3-dynB-bmuon-mu: ranks missing on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande irlande islande lituanie monaco suede : restart on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls hollande irlande islande lituanie monaco suede (resume from state.pkl)
+[Mon 18:35:24] mp1-wide-x3-dynB-bmuon-mu: hollande busy (2945 MiB), replaced by pologne
+[Mon 18:35:52] mp1-wide-x3-dynB-bmuon-mu: irlande busy (2941 MiB), replaced by portugal
+[Mon 18:36:59] mp1-wide-x3-dynB-bmuon-mu: islande busy (2961 MiB), replaced by roumanie
+[Mon 18:37:24] mp1-wide-x3-dynB-bmuon-mu: lituanie busy (2961 MiB), replaced by brochet
+[Mon 18:37:26] mp1-wide-x3-dynB-bmuon-mu: start refused, will retry
+[Mon 18:37:34] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau rotule carrelet urabu mulet murene thon : restart on anchois barbeau rotule carrelet urabu mulet murene thon (resume from state.pkl)
+[Mon 18:38:30] mp1-wide-x1.5-dynA-bmuon-mu: urabu busy (22086 MiB), replaced by autruche
+[Mon 18:38:54] mp1-wide-x1.5-dynA-bmuon-mu: mulet busy (21010 MiB), replaced by gardon
+[Mon 18:38:57] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Mon 18:39:07] mp1-wide-x1.5-dynB-bmuon-mu: ranks missing on barlia gennaria ipsea isotria lycaste malaxis pogonia calanthe : restart on barlia gennaria ipsea isotria lycaste malaxis pogonia calanthe (resume from state.pkl)
+[Mon 18:39:52] mp1-wide-x2-dynA-bmuon-mu: ranks missing on albatros epervier harpie hibou jabiru kamiche linotte nandou : restart on albatros epervier harpie hibou jabiru kamiche linotte nandou (resume from state.pkl)
+[Mon 18:40:37] mp1-wide-x2-dynB-bmuon-mu: ranks missing on ombrette perdrix quetzal quiscale sitelle traquet bengali mouette : restart on ombrette perdrix quetzal quiscale sitelle traquet bengali mouette (resume from state.pkl)
+[Mon 18:41:22] mp1-wide-x2-dynC-bmuon-mu: ranks missing on tibia xiphoide fiat finistere femur vendee belgique groenland : restart on tibia xiphoide fiat finistere femur vendee belgique groenland (resume from state.pkl)
+[Mon 18:42:56] mp1-wide-x2-dynC-bmuon-mu: xiphoide busy (3464 MiB), replaced by charente
+[Mon 18:44:06] mp1-wide-x2-dynC-bmuon-mu: belgique busy (2945 MiB), replaced by cher
+[Mon 18:44:31] mp1-wide-x2-dynC-bmuon-mu: groenland busy (2941 MiB), replaced by creuse
+[Mon 18:44:32] mp1-wide-x2-dynC-bmuon-mu: start refused, will retry
+[Mon 18:54:45] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on apophyse jaguar jura lada landes loire marne maserati : restart on apophyse jaguar jura lada landes loire marne maserati (resume from state.pkl)
+[Mon 18:55:41] mp1-wide-x2.5-dynA-bmuon-mu: lada busy (1948 MiB), replaced by dordogne
+[Mon 18:55:45] mp1-wide-x2.5-dynA-bmuon-mu: start refused, will retry
+[Mon 18:55:52] mp1-wide-x2.5-dynB-bmuon-mu: ranks missing on rover royce astragale simca skoda somme bugatti sole : restart on rover royce astragale simca skoda somme bugatti sole (resume from state.pkl)
+[Mon 18:56:45] mp1-wide-x3-dynB-bmuon-mu: ranks missing on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls pologne portugal roumanie brochet monaco suede : restart on doubs ferrari venturi niva parietal phalange sacrum radius renault rolls pologne portugal roumanie brochet monaco suede (resume from state.pkl)
+[Mon 18:58:05] mp1-wide-x3-dynB-bmuon-mu: rolls busy (1949 MiB), replaced by essonne
+[Mon 18:58:11] mp1-wide-x3-dynB-bmuon-mu: start refused, will retry
+[Mon 18:58:19] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau rotule carrelet autruche gardon murene thon : restart on anchois barbeau rotule carrelet autruche gardon murene thon (resume from state.pkl)
+[Mon 18:59:58] mp1-wide-x1.5-dynA-bmuon-mu: autruche busy (20117 MiB), replaced by coucou
+[Mon 19:00:20] mp1-wide-x1.5-dynA-bmuon-mu: gardon busy (5228 MiB), replaced by gironde
+[Mon 19:00:22] mp1-wide-x1.5-dynA-bmuon-mu: start refused, will retry
+[Mon 19:00:51] mp1-wide-x2-dynC-bmuon-mu: ranks missing on tibia charente fiat finistere femur vendee cher creuse : restart on tibia charente fiat finistere femur vendee cher creuse (resume from state.pkl)
+[Mon 19:11:43] mp1-wide-x2.5-dynA-bmuon-mu: ranks missing on apophyse jaguar jura dordogne landes loire marne maserati : restart on apophyse jaguar jura dordogne landes loire marne maserati (resume from state.pkl)
+[Mon 19:12:49] mp1-wide-x3-dynB-bmuon-mu: ranks missing on doubs ferrari venturi niva parietal phalange sacrum radius renault essonne pologne portugal roumanie brochet monaco suede : restart on doubs ferrari venturi niva parietal phalange sacrum radius renault essonne pologne portugal roumanie brochet monaco suede (resume from state.pkl)
+[Mon 19:14:00] mp1-wide-x1.5-dynA-bmuon-mu: ranks missing on anchois barbeau rotule carrelet coucou gironde murene thon : restart on anchois barbeau rotule carrelet coucou gironde murene thon (resume from state.pkl)
