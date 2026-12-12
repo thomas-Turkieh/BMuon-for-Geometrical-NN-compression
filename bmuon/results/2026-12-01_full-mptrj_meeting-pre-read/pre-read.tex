@@ -53,38 +53,6 @@
         batch 256, same seed). Errors are on the whole validation split (79,020 structures), with one seed per model.
 \end{itemize}
 
-\subsection*{Key results}
-\begin{enumerate}
-  \item The dynamic runs are not finished yet. Since a run ends 25 epochs after its sixth cut, they train longer than
-        the fixed runs (100 epochs). Rule A at 1.5\x\ and 2\x\ has made 5 of its 6 cuts, and both runs should finish
-        around this weekend. Rule B cuts less often, so its runs need 2 to 3 more weeks at the current pace. The 3\x\
-        rule A run is paused at epoch 42 to leave GPUs to the other runs (Figs.~1 and 2).
-  \item Comparing runs at the same epoch is tricky, since each cut makes the error jump and the runs cut at different
-        times. Still, rule A looks promising. It cuts every 11 to 13 epochs instead of 9. At 2\x, it is at
-        33.43\,meV/\AA\ at epoch 87 with 5 of 6 cuts made (1.12\x\ the size of Nequix-MP-1), below the final error of
-        both Nequix-MP-1 (34.35) and the fixed 2\x\ run (34.17). We will only know whether it beats Nequix-MP-1 after
-        its last cut and its 25 final epochs (Figs.~1 and 3).
-  \item Rule B rarely finds a plateau. Of its 5 cuts after the first one, 2 were forced by the 25-epoch cap, and at
-        2.5\x\ and 3\x\ it made only one cut in about 30 epochs. Its models are thus still large (1.3\x\ to 2.1\x\
-        Nequix-MP-1), which explains part of their low error, for example 32.79\,meV/\AA\ at 3\x\ (Fig.~4).
-  \item Rule C does what we wanted, its cuts barely hurt. At 2\x, the force error jumps by $-0.04$, $+0.31$ and
-        $+1.11$\,meV/\AA\ at its three cuts, against $+1.6$ to $+2.6$ for rule A and the fixed schedule at the same
-        pruning levels. The price is paid earlier. Turning on the selective weight decay raised the error by
-        1.6\,meV/\AA\ at epoch 36, and between cuts rule C stays 0.3 to 0.5\,meV/\AA\ above rule A. For now the two
-        are close (34.41 vs 34.49\,meV/\AA\ at epoch 70) (Figs.~1 and 5).
-  \item The previous runs are all finished. 3\x\ ended 1.4\,\% above Nequix-MP-1 on forces and 3.4\,\% below it on
-        energy, so 1.5\x\ remains the best fixed-schedule run ($-1.6$\,\% and $-4.7$\,\%) (Fig.~6).
-  \item Pruning keeps the scalars and removes the higher orders. At every width, the pruned model ends with 1.2\x\ to
-        1.7\x\ the $\ell=0$ channels of Nequix-MP-1 and fewer $\ell=1$ to 3 channels (0.65\x\ to 0.96\x). The
-        $\ell=0$ part goes from 47\,\% of the tensor-product paths in Nequix-MP-1 to 57 to 75\,\% after pruning, and
-        the wider the start, the stronger the shift. So the higher-order channels are the part BM-$\mu$ finds least
-        important (Fig.~7).
-  \item We stopped the pruned 1.5\x\ architecture trained from scratch at epoch 93, to free GPUs for rule C. At that
-        point it was 0.7\,\% worse than Nequix-MP-1 on forces and 1.1\,\% better on energy, far from the pruned
-        1.5\x\ model. So most of the gain seems to come from training wide then pruning, not from the architecture
-        alone (Fig.~8).
-\end{enumerate}
-
 \clearpage
 \subsection*{Dynamic pruning, latest results}
 
@@ -96,7 +64,7 @@ initial width, rules A, B and C (C only at 2\x) to the fixed schedule of the pre
 mark the last epoch before each cut, dots the latest epoch. Epochs before 35 are the fixed run the dynamic runs start
 from. The text in each panel gives the latest error and the epochs of the cuts. One point is missing for rule A at
 1.5\x\ (epoch 68, non-finite force error on one validation half, training unaffected). Status as of 1 December 2026,
-runs still training.}
+10:00, runs still training.}
 \end{figure}
 
 \begin{figure}[!htb]
@@ -112,7 +80,8 @@ Fig.~1, for the energy error per atom.}
 \caption{\textbf{Rule A (plateau relative to the dense run), all initial widths.} Validation error during training
 (log scale) against Nequix-MP-1, and model size (number of tensor-product paths) relative to Nequix-MP-1 in the bottom
 panels. Triangles mark the last epoch before each cut, dots the latest epoch. Epochs 0 to 34 and the first cut are
-shared with the fixed-schedule runs. The 3\x\ run is paused at epoch 42.}
+shared with the fixed-schedule runs. Grey lines show the fixed-schedule run of the same width (previous runs) from
+epoch 34, where the two runs split. The 3\x\ run is paused at epoch 42.}
 \end{figure}
 
 \begin{figure}[!htb]

@@ -1,0 +1,204 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=1.7cm]{geometry}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=3pt]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.4em}
+\usepackage{microtype}
+\usepackage{booktabs}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\x}{$\times$}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{10pt}\makeatother
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.6}
+
+\begin{document}
+
+{\Large\bfseries Pre-read, dynamic pruning of wider Nequix models}\\[2pt]
+{\large Latest results since the last meeting \hfill 8 December 2026}
+\par\smallskip\hrule
+
+\subsection*{Summary}
+\begin{itemize}
+  \item \emph{Rule A finished at 1.5\x\ and 2\x.} The final models reach 33.27 and 33.31\,meV/\AA\ on forces, against
+        33.80 and 34.17 for the fixed schedule and 34.35 for Nequix-MP-1. Rule C (2\x) ends this week, at about
+        33.1. The rule-B runs wait longer between cuts and reach the lowest errors before their latest cut (31.7 to
+        32.1\,meV/\AA), but they are still running and their final errors are not known.
+  \item \emph{These gains come with more training.} We now count the training cost of every run (Fig.~6 and
+        Table~1). The fixed-schedule runs cost 1.25 to 1.96 times the training of Nequix-MP-1, the finished rule-A
+        runs 1.45 and 1.76 times, the rule-B runs already about 2 times. The fair baseline is therefore Nequix-MP-1
+        trained for longer, at the same cost.
+  \item \emph{The longer dense baselines are not usable yet.} We started Nequix-MP-1 for 150 and 200 epochs on
+        6 December, with the recipe of the 100-epoch reference. Both train much worse than the reference from the
+        first epochs (12 to 14\,\% higher force error at epoch 14, Fig.~7). Our best explanation is that these runs
+        mixed two GPU generations. We will restart them on a single GPU model, so there is no equal-cost conclusion
+        yet.
+\end{itemize}
+
+\subsection*{Setup (unchanged)}
+\begin{itemize}
+  \item We widen the tensor products of Nequix-MP-1 by a factor $k$ (1.5, 2, 2.5 or 3) and prune them with BM-$\mu$,
+        in 6 cuts, down to the size of Nequix-MP-1. The fixed schedule cuts every 9 epochs from epoch 30 to 75 and
+        ends at epoch 99.
+  \item The dynamic runs start from epoch 35 of the fixed run and decide when to cut, at least 9 and at most 25
+        epochs after the previous cut. A run ends 25 epochs after its last cut. Rule A cuts when the run stops
+        gaining on the dense model, rule B when its force error stops decreasing (plateau), and rule C when the
+        channels to remove are already switched off by the selective weight decay (2\x\ only).
+  \item Errors are on the whole validation split (79,020 structures), one seed per model, same recipe as Nequix-MP-1
+        (MPtrj, BMuon, batch 256).
+\end{itemize}
+
+\clearpage
+\subsection*{Dynamic pruning, latest results}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\textwidth]{fig1_dynamic-pruning_force-mae_per-width.pdf}
+\caption{\textbf{Validation force error of the dynamic-pruning rules, per initial width.} Same layout as last week.
+Each panel compares rules A, B and C (C only at 2\x) to the fixed schedule and to Nequix-MP-1 (dotted after epoch 99,
+where it stops). Triangles mark the last epoch before each cut, dots the latest epoch. Epochs before 35 are the fixed
+run the dynamic runs start from. The text gives the latest error and the cuts. Rule A at 1.5\x\ and 2\x\ is done, rule
+A at 3\x\ is still paused. Status as of 8 December 2026, 07:25.}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\textwidth]{fig2_dynamic-pruning_energy-mae_per-width.pdf}
+\caption{\textbf{Validation energy error of the dynamic-pruning rules, per initial width.} Same runs and layout as
+Fig.~1, for the energy error per atom.}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.66\textwidth]{fig3_dynamic-pruning_rule-A_all-widths.pdf}
+\caption{\textbf{Rule A (plateau relative to the dense run), all initial widths.} Validation error during training
+(log scale) against Nequix-MP-1, and model size (tensor-product paths relative to Nequix-MP-1) in the bottom panels.
+Grey lines show the fixed-schedule run of the same width from epoch 34, where the two runs split.}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.66\textwidth]{fig4_dynamic-pruning_rule-B_all-widths.pdf}
+\caption{\textbf{Rule B (plateau), all initial widths.} Same layout as Fig.~3.}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.66\textwidth]{fig5_dynamic-pruning_rule-C_all-widths.pdf}
+\caption{\textbf{Rule C (channels already switched off), 2\x\ wider model.} Same layout as Fig.~3. The jump at epoch
+36 comes from turning on the selective weight decay, not from a cut.}
+\end{figure}
+
+\clearpage
+\subsection*{Training cost of the pruned models}
+
+The claim we want to make is that training a wider model and pruning it to the size of Nequix-MP-1 gives a better
+model than training Nequix-MP-1 directly, \emph{for the same training cost}. Comparing at the same number of epochs
+favours the pruned models, since an epoch of a wider model costs more.
+
+\begin{itemize}
+  \item \emph{Cost of an epoch.} Number of tensor-product paths of the model during that epoch, divided by the number
+        of paths of Nequix-MP-1 (3,236). An epoch of Nequix-MP-1 costs 1, an epoch of the $k$\x\ wider model costs $k$
+        before pruning and 1 once pruned to the final size. The cost of a run is the sum over its epochs (Table~1).
+  \item \emph{This count favours the dense baseline.} It ignores the parts of the network that do not widen
+        (embeddings, radial networks, readout), which cost the same at every width, and it counts every path as 1,
+        while pruning removes mostly the $\ell \geq 1$ paths, which cost more operations. Both make the pruned runs
+        look more expensive than they are. We will replace it with the measured operation count (forward and backward)
+        of each pruned architecture.
+  \item \emph{The cost assumes the pruned channels are removed.} During training we only mask them, so GPU time does
+        not drop today. The cost above is the one of an implementation that removes the channels at each cut.
+  \item \emph{What we compare.} Only final models, once the learning rate has decayed. The middle of a training curve
+        is not what a run of that cost would reach. Nequix-MP-1 trained for 150 and 200 epochs will give two more
+        dense points, and the claim holds if the pruned final models fall below the dense line at the same cost.
+\end{itemize}
+
+\begin{table}[!htb]
+\centering\small
+\caption{\textbf{Training cost and validation force error of every run.} Cost in epochs of dense Nequix-MP-1 (paths
+count above). For running runs, the error is at the latest epoch and is not a final result: these runs will cost
+more and their error will still change.}
+\begin{tabular}{lrrl}
+\toprule
+Run & Cost & Force MAE (meV/\AA) & Status \\
+\midrule
+Nequix-MP-1, dense, 100 epochs & 100 & 34.35 & done \\
+\midrule
+1.5\x, fixed schedule & 125 & 33.80 & done \\
+1.5\x, rule A & 145 & 33.27 & done \\
+1.5\x, rule B & 197 & 32.84 & running (epoch 153, 6 cuts, ends at 173) \\
+\midrule
+2\x, fixed schedule & 149 & 34.17 & done \\
+2\x, rule A & 176 & 33.31 & done \\
+2\x, rule B & 199 & 33.53 & running (epoch 122, 5 cuts) \\
+2\x, rule C & 176 & 33.09 & running (epoch 117, 6 cuts, ends at 120) \\
+\midrule
+2.5\x, fixed schedule & 173 & 34.31 & done \\
+2.5\x, rule A & 187 & 34.31 & running (epoch 104, 6 cuts, ends at 119) \\
+2.5\x, rule B & 210 & 34.05 & running (epoch 102, 4 cuts) \\
+\midrule
+3\x, fixed schedule & 196 & 34.83 & done \\
+3\x, rule B & 217 & 32.00 & running (epoch 89, 3 cuts) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\textwidth]{fig6_force-mae_vs_training-cost_per-width.pdf}
+\caption{\textbf{Validation force error against the training cost, per initial width.} Same runs as Fig.~1, with the
+cumulative training cost on the x-axis instead of the epoch (paths count, Table~1). Filled dots are final models,
+open dots the latest epoch of running runs. The black square is Nequix-MP-1 at the end of its 100 epochs. The dotted
+lines mark the cost of the dense runs trained for 150 and 200 epochs, which are not usable yet (Fig.~7). Status as of
+8 December 2026, 07:25.}
+\end{figure}
+
+\clearpage
+\subsection*{Dense baselines trained longer: a problem}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\textwidth]{fig7_dense-baselines-trained-longer_first-epochs.pdf}
+\caption{\textbf{Nequix-MP-1 trained for 150 and 200 epochs, first epochs.} (a) Validation force error and (b) the
+same relative to the 100-epoch reference at the same epoch. The grey line is the pruned 1.5\x\ architecture trained
+from scratch with the same recipe on 8 GPUs of one model (RTX 4000 Ada). It follows the reference within 1.5\,\%,
+while the 150- and 200-epoch runs are 10 to 20\,\% worse.}
+\end{figure}
+
+\begin{itemize}
+  \item \emph{What we see.} Same recipe as the reference, only the number of epochs changes. The 150-epoch run follows
+        the reference for 3 epochs, then falls behind. The 200-epoch run is behind from epoch 0. The training error is
+        worse too (64 against 55\,meV/\AA\ at epoch 14), so the problem is in training, not in the evaluation.
+  \item \emph{What we ruled out.} The longer schedule: at these epochs the learning rate differs by less than 3\,\%,
+        and the budget is slightly higher, which does not hurt (a budget of 1 trains as well). The restarts: the saved
+        optimizer state is complete, and the training loss shows no systematic jump after a restart. The number of GPUs: the
+        reference used 16, these runs 8, but the grey run in Fig.~7 also uses 8 and matches the reference.
+  \item \emph{Most likely cause: two GPU generations in the same run.} Each GPU keeps its own copy of the weights and
+        applies the averaged gradient itself, so the copies stay identical only if all GPUs compute exactly the same
+        numbers. GPUs of different models do not guarantee this, and the copies can drift apart. The 150-epoch run
+        was on Ada GPUs only (RTX 4000 Ada, RTX 2000 Ada) for its first 3 epochs and fell behind once a restart added
+        Ampere GPUs (A5000). The 200-epoch run had both generations from the start. The 1.25\x\ fixed run, the only
+        fixed run that mixed them for long, was the one worse than Nequix-MP-1 from epoch 0 (noted on 13 November). The fixed
+        runs on a single GPU model (1.5\x, 2.5\x, 3\x) and the 2\x\ run, which mixed two Ampere models (RTX 3090,
+        A5000), behave normally.
+  \item \emph{Open question.} The dynamic runs also mixed generations after many restarts, from epoch 35, without a
+        visible effect. Each restart reloads the same saved weights on every GPU, and the learning rate is lower by
+        then, which may limit the drift. We will check it directly by logging a checksum of the weights on every GPU.
+\end{itemize}
+
+\subsection*{Next steps}
+\begin{enumerate}
+  \item Restart the 150- and 200-epoch dense runs from scratch on a single GPU model, and allow replacements of the
+        same model only. About 2 weeks for 150 epochs and 3 for 200, with the nights and weekends we get.
+  \item Log a checksum of the weights on every GPU, to confirm the cause and to check the dynamic runs.
+  \item Measure the operation count of each pruned architecture and redraw Fig.~6 with it.
+  \item Evaluate all final models on the validation half that the rules never use for decisions, and once on the
+        test set.
+\end{enumerate}
+
+\end{document}
