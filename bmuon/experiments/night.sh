@@ -81,7 +81,7 @@ provision)
         if [ -f $R/nequix-venv/.bmuon_ready ] && [ -f $R/bmuon-data/mptrj-aselmdb/.complete ]; then echo "already ready"; exit 0; fi
         df -BG --output=avail /tmp | tail -1 | awk "{ if (\$1+0 < 20) { print \"not enough space in /tmp\"; exit 1 } }"
         mkdir -p $R; rm -rf $R/nequix-venv $R/uv-python $R/cuda12 $R/bmuon-data
-        zstd -dc -T4 ~/bmuon-env.tar.zst | tar -x -C $R
+        zstd -dc -T4 ~/bmuon-env.tar.zst | tar -xm -C $R   # -m: files dated now, else the 10-day /tmp cleaner deletes them
         test -f $R/nequix-venv/.bmuon_ready && test -f $R/bmuon-data/mptrj-aselmdb/.complete && echo "installed"' | tail -1)
       echo "$h: ${out:-FAILED}" ) &
     sleep 1
@@ -189,11 +189,13 @@ EOF")
   ;;
 
 stop)
+  # stop NAME kills that run only (another run may share a host); stop "h1 h2" kills all our runs there
   if [[ "$1" != *" "* ]] && rsh "$GATEWAY" "test -f ~/$REMOTE_REPO/bmuon/runs/$1/hosts.txt"; then
     hosts=$(rsh "$GATEWAY" "cat ~/$REMOTE_REPO/bmuon/runs/$1/hosts.txt")
-  else hosts="$1"; fi
+    pr="[n]ight_rank.sh $1 "; pp="python -m [b]muon[.]train .*out_dir=bmuon/runs/$1( |\$)"
+  else hosts="$1"; pr="[n]ight_rank.sh"; pp="python -m [b]muon[.]train"; fi
   for h in $hosts; do
-    ( rsh "$h" 'pkill -u $USER -f "[n]ight_rank.sh"; pkill -9 -u $USER -f "python -m [b]muon[.]train"; sleep 2; echo "left: $(pgrep -u $USER -fc "python -m [b]muon[.]train")"' | tail -1 | sed "s/^/$h: /" ) &
+    ( rsh "$h" "pkill -u \$USER -f '$pr'; pkill -9 -u \$USER -f '$pp'; sleep 2; echo \"left: \$(pgrep -u \$USER -fc 'python -m [b]muon[.]train')\"" | tail -1 | sed "s/^/$h: /" ) &
   done
   wait
   ;;

@@ -60,28 +60,54 @@ runs:
   - {name: mp1-wide-x2.5-dynA-bmuon-mu, label: "2.5x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x2.5-gradual-bmuon-mu,
      hosts: 8, gpus: [4000ada],
      config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2.5-dynA-bmuon-mu.yml}
-  - {name: mp1-wide-x2.5-dynB-bmuon-mu, label: "2.5x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x2.5-gradual-bmuon-mu,
+  # 2026-12-11: priority to the runs that can finish by 12/12 (report): x2-dynC (1 epoch left), x1.5-dynB (12)
+  # 2026-12-12 00:45: GPUs freed after midnight: x2.5-dynA (16 x 4000ada), x1.5-dynB (16 x 3090/a5000) and x2-dynB (16 x 4000ada) moved to 16 hosts, one GPU generation each (resume with batch 16 per GPU, same global batch 256)
+  # 2026-12-12 01:35: back to 8 hosts for x2.5-dynA and x1.5-dynB: on 16 hosts they ran slower (43 and 57 steps/min, vs ~70 on 8); x2-dynB kept on 16 (96 steps/min)
+  # 2026-12-12 02:20: x1.5-dynB is CPU-bound on 16-core hosts (3090: 58 steps/min): moved to 8 x 4000ada (28 cores) taken from x2-dynB (16 -> 8), which cannot finish soon anyway
+  - {name: mp1-wide-x2-dynC-bmuon-mu, label: "2x wide, dynamic pruning, rule C (channels off, selective weight decay)", ref: mp1-wide-x2-gradual-bmuon-mu,
      hosts: 8, gpus: [4000ada],
-     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2.5-dynB-bmuon-mu.yml}
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2-dynC-bmuon-mu.yml}
+  - {name: mp1-wide-x1.5-dynB-bmuon-mu, label: "1.5x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x1.5-gradual-bmuon-mu,
+     hosts: 8, gpus: [4000ada],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x1.5-dynB-bmuon-mu.yml}
 #PAUSED 2026-11-28 (GPUs given to x2.5-dynA/x2-dynC)   - {name: mp1-wide-x3-dynA-bmuon-mu, label: "3x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x3-gradual-bmuon-mu,
 #PAUSED 2026-11-28 (GPUs given to x2.5-dynA/x2-dynC)      hosts: 16, gpus: [4000ada],
 #PAUSED 2026-11-28 (GPUs given to x2.5-dynA/x2-dynC)      config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x3-dynA-bmuon-mu.yml}
-  - {name: mp1-wide-x3-dynB-bmuon-mu, label: "3x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x3-gradual-bmuon-mu,
-     hosts: 16, gpus: [4000ada],
-     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x3-dynB-bmuon-mu.yml}
   - {name: mp1-wide-x1.5-dynA-bmuon-mu, label: "1.5x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x1.5-gradual-bmuon-mu,
      hosts: 8, gpus: [3090],
      config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x1.5-dynA-bmuon-mu.yml}
-  - {name: mp1-wide-x1.5-dynB-bmuon-mu, label: "1.5x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x1.5-gradual-bmuon-mu,
-     hosts: 8, gpus: [3090],
-     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x1.5-dynB-bmuon-mu.yml}
   - {name: mp1-wide-x2-dynA-bmuon-mu, label: "2x wide, dynamic pruning, rule A (gap to dense)", ref: mp1-wide-x2-gradual-bmuon-mu,
      hosts: 8, gpus: [a5000],
      config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2-dynA-bmuon-mu.yml}
   - {name: mp1-wide-x2-dynB-bmuon-mu, label: "2x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x2-gradual-bmuon-mu,
-     hosts: 8, gpus: [a5000],
+     hosts: 8, gpus: [4000ada],
      config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2-dynB-bmuon-mu.yml}
   # 2026-11-27: test run, rule C (selective weight decay, event once the channels to remove are off).
-  - {name: mp1-wide-x2-dynC-bmuon-mu, label: "2x wide, dynamic pruning, rule C (channels off, selective weight decay)", ref: mp1-wide-x2-gradual-bmuon-mu,
+  # 2026-12-06: equal-training-cost baselines: dense Nequix-MP-1 with the recipe of mp1-bmuon-selwd
+  # (100 epochs), trained 150 and 200 epochs, to compare with the pruned wide models at the same
+  # training cost (x1.5 125, x2 150, x2.5 173, x3 196 dense Nequix-epochs for the fixed schedule).
+  # 2026-12-08: the first attempts (archived as *-mixedgpu) mixed Ada and Ampere GPUs and trained 12-14 %
+  # worse than the reference from the first epochs. Restarted from scratch on 4 GPUs of ONE model each
+  # (same model for both runs), replacements of that model only (same_gpu); 4 x 64 = global batch 256.
+  - {name: mp1-bmuon-selwd-150ep, label: "Nequix-MP-1 dense, 150 epochs (equal-cost baseline)", ref: mp1-bmuon-selwd,
+     hosts: 4, gpus: [4000ada], same_gpu: true,
+     set: "batch_size=64 grad_accum_steps=1 max_n_nodes=4096 max_n_edges=208000",
+     config: bmuon/configs/2026-12-06_full-mptrj_dense-nequix-equal-cost/dense-150ep.yml}
+  - {name: mp1-bmuon-selwd-200ep, label: "Nequix-MP-1 dense, 200 epochs (equal-cost baseline)", ref: mp1-bmuon-selwd,
+     hosts: 4, gpus: [4000ada], same_gpu: true,
+     set: "batch_size=64 grad_accum_steps=1 max_n_nodes=4096 max_n_edges=208000",
+     config: bmuon/configs/2026-12-06_full-mptrj_dense-nequix-equal-cost/dense-200ep.yml}
+  # 2026-12-12 06:55: x2.5-dynB was down from ~04:30 (first host unreachable, the guard kept retrying it);
+  # restarted by hand on 8 mixed hosts (4000ada/a5000/3090), the only free 20-24 GB GPUs at that time.
+  # 07:40: vendee (CPU saturated by another user, GPU at 41 %) swapped for gymnote; x2-dynB: maserati swapped
+  # for urabu (maserati NIC at 100 Mb/s, every other host 1 Gb/s: x2-dynB fell from ~100 to 55 steps/min).
+  - {name: mp1-wide-x2.5-dynB-bmuon-mu, label: "2.5x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x2.5-gradual-bmuon-mu,
      hosts: 8, gpus: [4000ada],
-     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2-dynC-bmuon-mu.yml}
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x2.5-dynB-bmuon-mu.yml}
+  # 2026-12-01: x3-dynB moved last (lowest priority): the guard checks the runs in this order, so on a
+  # crowded cluster the idle hosts go to the 1.5x, 2x and 2.5x runs first.
+  # 2026-12-05: x3-dynB cut from 16 to 8 hosts to free GPUs (resumes exactly: same global batch 256,
+  # batch 32 per GPU instead of 16, so about 2x slower per epoch); 24 GB GPUs only (est. ~17 GB/GPU).
+  - {name: mp1-wide-x3-dynB-bmuon-mu, label: "3x wide, dynamic pruning, rule B (plateau)", ref: mp1-wide-x3-gradual-bmuon-mu,
+     hosts: 8, gpus: [4000ada],
+     config: bmuon/configs/2026-11-27_full-mptrj_dynamic-pruning-A-B/x3-dynB-bmuon-mu.yml}

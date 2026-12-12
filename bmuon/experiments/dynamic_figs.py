@@ -76,9 +76,24 @@ def x_max(dyn):
     return max(DENSE_LAST, max(max(v) for v, *_ in dyn.values()))
 
 
+def fixed_cuts(run_dir: Path):
+    """Cuts of a fixed-schedule run (first epoch at the new size and pruning level), from its log."""
+    out = []
+    for line in open(run_dir / "log.jsonl"):
+        if '"prune/level"' in line:
+            d = json.loads(line)
+            out.append({"epoch": int(d["epoch_start"]), "level": float(d["prune/level"])})
+    return out
+
+
+C_REF = "0.62"  # previous fixed-schedule runs, drawn in grey as a reference
+
+
 # --------------------------------------------------------------------------- fig 1
 def fig_curves(dense, dyn, label="dynamic pruning", note="Epochs 0–25 are shared with the fixed-schedule "
-               "runs the dynamic runs were started from.", paused=()):
+               "runs the dynamic runs were started from.", paused=(), fixed=None):
+    """fixed: optional {k: (val, cuts)} of the fixed-schedule runs, drawn in grey from the epoch the
+    dynamic run starts from (before it, both runs are the same)."""
     xm = x_max(dyn)
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH_IN, 5.0), sharex=True,
                              gridspec_kw={"height_ratios": [2.4, 1], "hspace": 0.08, "wspace": 0.28})
@@ -90,6 +105,14 @@ def fig_curves(dense, dyn, label="dynamic pruning", note="Epochs 0–25 are shar
         if xm > DENSE_LAST:  # dense final value, carried over the epochs it was not trained for
             ax.plot([DENSE_LAST, xm], [dense[DENSE_LAST][q]] * 2, color=C_DENSE, ls=":", lw=0.8, zorder=5)
         for k, (val, cuts, e0, done) in dyn.items():
+            if fixed and k in fixed:
+                fv, fc = fixed[k]
+                ef = [i for i in sorted(fv) if i >= e0 - 1]
+                ax.plot(ef, [fv[i][q] for i in ef], color=C_REF, lw=0.9, zorder=2)
+                xs, ys = size_steps(k, fc, max(fv))
+                keep = [j for j, x in enumerate(xs) if x >= e0 - 1]
+                axc.plot([e0 - 1] + [xs[j] for j in keep], [ys[keep[0]]] + [ys[j] for j in keep],
+                         color=C_REF, lw=0.9, zorder=2)
             e = sorted(val)
             ax.plot(e, [val[i][q] for i in e], color=C_WIDE[k], zorder=4)
             pre = [c["epoch"] - 1 for c in cuts if c["epoch"] - 1 in val]
@@ -114,8 +137,13 @@ def fig_curves(dense, dyn, label="dynamic pruning", note="Epochs 0–25 are shar
                        label=f"{k:g}× wider, {label}" + (" (done)" if v[3] else
                                                          f" (ep. {max(v[0])}{', paused' if k in paused else ''})"))
                 for k, v in dyn.items()]
+    if fixed:
+        handles += [Line2D([], [], color=C_REF, lw=0.9, label="Same width, fixed schedule (previous runs)")]
     handles += [Line2D([], [], marker="v", ls="", color="0.4", ms=3.5, label="Last epoch before a cut")]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.535, 0.995), ncol=3 if len(dyn) > 2 else 2)
+    ncol = 3 if len(dyn) > 2 else 2
+    rows = -(-len(handles) // ncol)
+    fig.subplots_adjust(top=0.86 - 0.045 * max(0, rows - 2))  # room for a third legend row
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.535, 0.995), ncol=ncol)
     if note:
         fig.text(0.5, 0.005, f"Status as of {time.strftime('%d %b %Y, %H:%M')}. {note}", ha="center", va="bottom",
                  fontsize=7.5, color="0.3")

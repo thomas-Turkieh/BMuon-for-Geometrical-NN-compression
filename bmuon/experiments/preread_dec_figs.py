@@ -124,10 +124,11 @@ def main():
 
     figs = {"fig1_dynamic-pruning_force-mae_per-width": dfg.fig_v3(dense, dyn, fixed, 0, footer=False),
             "fig2_dynamic-pruning_energy-mae_per-width": dfg.fig_v3(dense, dyn, fixed, 1, footer=False)}
+    ref = {k: (fixed[k], dfg.fixed_cuts(runs / n)) for k, n in dfg.FIXED.items()}
     for i, rule in enumerate(dfg.RULES3):
         per = {k: v for (k, r), v in sorted(dyn.items()) if r == rule}
         figs[f"fig{3 + i}_dynamic-pruning_rule-{rule}_all-widths"] = dfg.fig_curves(
-            dense, per, label=f"rule {rule}", paused=dfg.PAUSED3.get(rule, ()), note=None)
+            dense, per, label=f"rule {rule}", paused=dfg.PAUSED3.get(rule, ()), note=None, fixed=ref)
     figs["fig6_previous-runs_fixed-schedule_training-curves"] = pfg.fig_curves(dense, wide, cfgs, "fixed schedule")
     f7, arch = fig_arch({k: runs / n for k, n in pfg.WIDE.items()})
     figs["fig7_learned-architecture_per-irrep-order"] = f7

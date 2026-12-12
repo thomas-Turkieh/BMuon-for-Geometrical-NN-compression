@@ -1,0 +1,9 @@
+# Equal-training-cost baseline for the pruned wide models: dense Nequix-MP-1 trained with exactly
+# the recipe of the 100-epoch reference mp1-bmuon-selwd, only longer. n_epochs sets the length of
+# the cosine learning-rate decay and of the BMuon budget annealing (a fraction of the updates), so
+# the whole schedule stretches with it; warmup (0.1 epoch), lr, weight decay, EMA, seed, batch 256
+# are unchanged. Training cost, in dense Nequix-epochs (tensor-product paths x width): fixed-schedule
+# pruned runs x1.5 125, x2 150, x2.5 173, x3 196; dense references at 100, 150 (this run).
+base_config: ../nequix-mp-1-bmuon-selwd.yml
+out_dir: "bmuon/runs/mp1-bmuon-selwd-150ep"
+n_epochs: 150

@@ -23,7 +23,7 @@ log() { echo "[$(date '+%a %H:%M:%S')] $*" | tee -a "$LOG"; }
 declare -A down   # host -> consecutive checks unreachable
 # hosts never used as replacements: reserved by others, given back on request (tarse..metacarpe),
 # or suspected of corrupting training (anguille..loriol: the two drifting x1.5-dynB attempts)
-AVOID="${AVOID:-mayenne ardennes indre manche baudroie morbihan atlas nissan saone aerides raie tarse frontal temporal cuboide metacarpe anguille barbue lieu lotte requin silure loriol}"
+AVOID="${AVOID-}"   # list dropped on 11 Dec 2026 (no longer relevant)
 
 # deadline of the current DSI window (cluster clock); empty outside the window
 get_deadline() {
@@ -42,17 +42,29 @@ log "guard started, plan $PLAN, current window ends ${deadline:-<outside the win
 declare -A started   # run -> gateway time of the last start by this guard
 t0=$(r "${GATEWAY:-aerides}" 'date +%s')
 
+# one line per run: name, config, GPU rule, extra k=v for night.sh start (plan field set:). GPU rule "same"
+# (plan field same_gpu: true) = replacements only of the same GPU model: mixing GPU generations in one
+# run (Ada with Ampere) is the likely cause of the broken dense baselines of 06/12
 runs() { python -c "import yaml
 for r in yaml.safe_load(open('$PLAN', encoding='utf-8'))['runs']:
-    if r.get('kind') != 'reference': print(r['name'], r['config'], r.get('set', ''))" | tr -d '\r'; }   # set: extra k=v for night.sh start
+    if r.get('kind') != 'reference':
+        print(r['name'], r['config'], 'same' if r.get('same_gpu') else 'any', r.get('set', ''))" | tr -d '\r'; }
 
 replace_host() {   # replace_host NAME OLD -> prints the new host (idle, provisioned; same GPU type preferred)
   local name="$1" old="$2" type used new
   type=$(awk -v h="$old" '$1 == h {print $2}' bmuon/experiments/machines.txt)
-  used=$(r "${GATEWAY:-aerides}" "cd ~/nequix/bmuon/runs && cat $(runs | awk '{printf "%s/hosts.txt ", $1}') 2>/dev/null" | tr '\n' ' ')
-  # same GPU type first, else any idle GPU of 20-24 GB (FALLBACK_GPUS; FALLBACK_GPUS= disables it)
-  new=$($NIGHT free $type ${FALLBACK_GPUS-4000ada a5000 3090} \
-        | awk -v t="$type" '$3 == "gpu-free" && $4 == "cpu-ok" && /ours=0/ {print ($1 == t ? 0 : 1), $2}' \
+  # hosts of the runs of the plan that are not DONE (a finished run keeps its hosts.txt, and the
+  # finished runs of the plan reserved ~56 idle hosts for nothing, 04/12)
+  used=$(r "${GATEWAY:-aerides}" "cd ~/nequix/bmuon/runs && for n in $(runs | awk '{print $1}' | tr '\n' ' '); do [ -f \$n/DONE ] || { cat \$n/hosts.txt; echo; } 2>/dev/null; done" | tr '\n' ' ')
+  # plus the hosts this run already has in memory: a host swapped in for an unreachable one is not in
+  # hosts.txt yet, and was picked a second time for the same run (two ranks on one GPU, 03/12)
+  used="$used ${hosts[*]:-}"
+  # same GPU type first, else any idle GPU of 20-24 GB (FALLBACK_GPUS; FALLBACK_GPUS= disables it);
+  # runs with the GPU rule "same" ($gpu, set by check_once) take the same GPU type only
+  local fb="${FALLBACK_GPUS-4000ada a5000 3090}"
+  [ "${gpu:-any}" = same ] && fb=""
+  new=$($NIGHT free $type $fb \
+        | awk -v t="$type" -v s="${gpu:-any}" '$3 == "gpu-free" && $4 == "cpu-ok" && /ours=0/ && (s != "same" || $1 == t) {print ($1 == t ? 0 : 1), $2}' \
         | sort -s -k1,1n | awk '{print $2}' \
         | while read -r h; do [[ " $used $AVOID " == *" $h "* ]] || echo "$h"; done | head -1)
   [ -n "$new" ] || return 1
@@ -64,7 +76,7 @@ check_once() {
   local now; now=$(r "${GATEWAY:-aerides}" 'date +%s')
   [ -n "$now" ] && [ $((dl_s - now)) -lt 1800 ] && { log "less than 30 min before the end of the window: guard paused until the next window"; return 2; }
   all_done=1
-  while read -r name config sets; do
+  while read -r name config gpu sets; do
     st=$(r "${GATEWAY:-aerides}" "cd ~/nequix/bmuon/runs/$name 2>/dev/null || { echo NOTLAUNCHED; exit 0; }; [ -f DONE ] && echo DONE || { stat -c %Y log.jsonl 2>/dev/null || echo 0; cat hosts.txt; }")
     if [ -z "$st" ]; then                 # gateway unreachable: never count the run as DONE
       all_done=0; log "$name: gateway unreachable, cannot check (will retry)"; continue
@@ -96,23 +108,41 @@ check_once() {
     fi
     log "$name: ranks missing on ${missing[*]} ${unreach[*]}: restart on ${hosts[*]} (resume from state.pkl)"
     [ -n "${DRY:-}" ] && continue
-    $NIGHT stop "${hosts[*]}" >> "$LOG" 2>&1
-    $NIGHT stop "$name" >> "$LOG" 2>&1
+    # kill the processes of THIS run only: a blanket kill on its hosts also killed another run whose
+    # ranks had been started on a host still listed here (dense 200-epoch baseline, 11/12)
+    for h in "${hosts[@]}"; do
+      r "$h" "pkill -u \$USER -f 'night_rank[.]sh $name '; pkill -9 -u \$USER -f 'python -m [b]muon[.]train .*out_dir=bmuon/runs/$name( |\$)'" >/dev/null &
+    done; wait
     started[$name]=$now
     sleep 5
     # the cluster deletes /tmp files older than 10 days: reinstall the env where its markers are gone
     $NIGHT provision "${hosts[*]}" >> "$LOG" 2>&1
     if ! $NIGHT start "$name" "$config" "${hosts[*]}" ${sets:+--set $sets} >> "$LOG" 2>&1; then
-      # a host may have been taken by someone else: swap the busy ones and retry next check
-      for h in "${hosts[@]}"; do
+      # a host may have been taken by someone else: swap the busy ones and, when all of them could be
+      # swapped, start again at once (on a crowded cluster the idle hosts are taken again within minutes)
+      swapped=0; stuck=0
+      for i in "${!hosts[@]}"; do
+        h=${hosts[$i]}
         q=$(r "$h" "nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits | head -1" | tr -d " ")
         u=${q%%,*}; m=${q##*,}
-        if [ -n "$q" ] && { [ "$m" -ge 600 ] || [ "$u" -gt 5 ]; }; then  # someone else is on it (same rule as night.sh)
-          new=$(replace_host "$name" "$h") && { log "$name: $h busy (${m} MiB), replaced by $new";
-            r "${GATEWAY:-aerides}" "sed -i 's/\\b$h\\b/$new/' ~/nequix/bmuon/runs/$name/hosts.txt"; }
+        # someone else is on it (same rule as night.sh), or it does not answer: a flapping host (answers
+        # one check, times out the next) reset its unreachable count and was never swapped (x2.5-dynB
+        # down 2 h on 12/12 behind carrelet)
+        if [ -z "$q" ] || [ "$m" -ge 600 ] || [ "$u" -gt 5 ]; then
+          if new=$(replace_host "$name" "$h"); then
+            log "$name: $h ${q:+busy (${m} MiB)}${q:-not answering}, replaced by $new"
+            r "${GATEWAY:-aerides}" "sed -i 's/\\b$h\\b/$new/' ~/nequix/bmuon/runs/$name/hosts.txt"
+            hosts[$i]=$new; swapped=1
+          # no idle host left: the run cannot start this pass, so stop here (each further try probes
+          # the whole park over SSH, and would only reserve idle hosts for a run that cannot use them)
+          else stuck=1; break; fi
         fi
       done
-      log "$name: start refused, will retry"
+      if [ $swapped = 1 ] && [ $stuck = 0 ] && $NIGHT start "$name" "$config" "${hosts[*]}" ${sets:+--set $sets} >> "$LOG" 2>&1; then
+        log "$name: started at once on the swapped hosts ${hosts[*]}"
+      else
+        log "$name: start refused$([ $stuck = 1 ] && echo ' (no idle host left for every busy one)'), will retry"
+      fi
     fi
   done < <(runs)
   [ "$all_done" = 1 ] && { log "every run of the plan is DONE: guard stops"; exit 0; }
